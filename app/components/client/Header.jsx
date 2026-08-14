@@ -376,8 +376,8 @@ export default function Header() {
 
           <div className="mx-auto mt-10 max-w-2xl lg:mx-0 lg:max-w-none">
             <dl className="mt-16 grid grid-cols-1 gap-8 sm:mt-20 sm:grid-cols-2 lg:grid-cols-4">
-              {currentTranslations.stats.map((stat) => (
-                <div key={stat.name} className="flex flex-col">
+              {currentTranslations.stats.map((stat, index) => (
+                <div key={stat.name} className="flex flex-col" data-reveal="up" data-reveal-delay={index + 1}>
                   <dd className="text-2xl sm:text-4xl font-bold leading-9 tracking-tight text-amber-400">{stat.value}</dd>
                   <dt className="text-sm sm:text-base leading-7 text-gray-300">{stat.name}</dt>
                 </div>

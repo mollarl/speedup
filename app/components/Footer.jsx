@@ -12,7 +12,7 @@ export default function Footer() {
             </a>
             <div className="sm:ml-6">
               <div className="flex space-x-4">
-                <a href="" className="rounded-md px-3 py-2 text-sm font-medium text-gray-200">
+                <a href="/core-web-vitals" className="rounded-md px-3 py-2 text-sm font-medium text-gray-200 hover:text-amber-400">
                   Core Web Vitals
                 </a>
                 <a href="" className="rounded-md px-3 py-2 text-sm font-medium text-gray-200">

@@ -7,6 +7,7 @@ import Contact from './components/client/Contact';
 import Header from './components/client/Header';
 import { InteractiveProvider } from './components/client/interactive-context';
 import Analytics from './components/client/Analytics';
+import ScrollAnimations from './components/client/ScrollAnimations';
 import { getRequestLanguage } from './lib/language';
 
 export default async function Page() {
@@ -15,6 +16,7 @@ export default async function Page() {
   return (
     <InteractiveProvider initialLanguage={language}>
       <Analytics />
+      <ScrollAnimations />
       <Nav language={language} />
       <Header />
       <PorQue language={language} />

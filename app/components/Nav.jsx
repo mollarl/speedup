@@ -1,5 +1,10 @@
+'use client';
+
 import Image from 'next/image';
+import { useEffect, useState } from 'react';
 import logo from '../../src/assets/img/speedupSM.png';
+
+const sectionIds = ['porqueoptimizar', 'servicios', 'soluciones', 'nosotros', 'contact'];
 
 const translations = {
   es: {
@@ -21,15 +26,66 @@ const translations = {
 };
 
 export default function Nav({ language }) {
+  const [activeId, setActiveId] = useState(null);
   const t = translations[language] ?? translations.es;
 
   const navigation = [
-    { name: t.wy, href: '/#porqueoptimizar', important: false },
-    { name: t.sv, href: '/#servicios', important: false },
-    { name: t.os, href: '/#soluciones', important: false },
-    { name: t.us, href: '/#nosotros', important: false },
-    { name: t.cu, href: '/#contact', important: true },
+    { name: t.wy, href: '/#porqueoptimizar', id: 'porqueoptimizar' },
+    { name: t.sv, href: '/#servicios', id: 'servicios' },
+    { name: t.os, href: '/#soluciones', id: 'soluciones' },
+    { name: t.us, href: '/#nosotros', id: 'nosotros' },
+    { name: t.cu, href: '/#contact', id: 'contact' },
   ];
+
+  useEffect(() => {
+    if (window.location.pathname !== '/') {
+      setActiveId(null);
+      return undefined;
+    }
+
+    let frameId;
+    const updateActiveSection = () => {
+      frameId = undefined;
+      let currentId = null;
+
+      sectionIds.forEach((id) => {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= 112) {
+          currentId = id;
+        }
+      });
+
+      setActiveId(currentId);
+    };
+
+    const handleScroll = () => {
+      if (!frameId) frameId = window.requestAnimationFrame(updateActiveSection);
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('hashchange', updateActiveSection);
+
+    return () => {
+      if (frameId) window.cancelAnimationFrame(frameId);
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('hashchange', updateActiveSection);
+    };
+  }, []);
+
+  const handleNavigation = (event, id) => {
+    if (window.location.pathname === '/') setActiveId(id);
+    event.currentTarget.closest('details')?.removeAttribute('open');
+  };
+
+  const linkClasses = (id, mobile = false) => {
+    const size = mobile ? 'block px-3 py-2 text-base' : 'px-3 py-2 text-sm';
+    const state = activeId === id
+      ? 'bg-amber-400 text-gray-900 shadow-sm'
+      : 'text-gray-300 hover:bg-gray-700 hover:text-white';
+
+    return `${size} rounded-md font-medium transition-colors ${state}`;
+  };
 
   return (
     <nav className="bg-gray-800 fixed w-full z-30">
@@ -45,11 +101,9 @@ export default function Nav({ language }) {
                 <a
                   key={item.name}
                   href={item.href}
-                  className={`rounded-md px-3 py-2 text-sm font-medium ${
-                    item.important
-                      ? 'text-amber-400 hover:text-amber-300'
-                      : 'text-gray-300 hover:bg-gray-700 hover:text-white'
-                  }`}
+                  className={linkClasses(item.id)}
+                  aria-current={activeId === item.id ? 'location' : undefined}
+                  onClick={(event) => handleNavigation(event, item.id)}
                 >
                   {item.name}
                 </a>
@@ -67,11 +121,9 @@ export default function Nav({ language }) {
                 <a
                   key={item.name}
                   href={item.href}
-                  className={`block rounded-md px-3 py-2 text-base font-medium ${
-                    item.important
-                      ? 'text-amber-400 hover:text-amber-300'
-                      : 'text-gray-300 hover:bg-gray-700 hover:text-white'
-                  }`}
+                  className={linkClasses(item.id, true)}
+                  aria-current={activeId === item.id ? 'location' : undefined}
+                  onClick={(event) => handleNavigation(event, item.id)}
                 >
                   {item.name}
                 </a>

@@ -27,7 +27,7 @@ export default function Nosotros({ language }) {
       <a id="nosotros" />
       <div className="py-8 sm:py-16 bg-gray-100">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mx-auto max-w-3xl lg:text-center">
+          <div className="mx-auto max-w-3xl lg:text-center" data-reveal="up">
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
               {t.title}
             </h2>
@@ -40,7 +40,7 @@ export default function Nosotros({ language }) {
           <h3 className="mt-8 sm:mt-16 mb-4 sm:mb-8 text-xl font-bold tracking-tight text-gray-900 sm:text-2xl">
             {t.subtitle}
           </h3>
-          <div className="lg:text-left flex gap-2 sm:gap-6 sm:items-center bg-white rounded-md drop-shadow-md sm:px-6 py-4">
+          <div className="lg:text-left flex gap-2 sm:gap-6 sm:items-center bg-white rounded-md drop-shadow-md sm:px-6 py-4" data-reveal="up">
             <div className="min-w-36 flex flex-col items-center sm:pr-6 sm:mr-6 border-r">
               <Image
                 src={lm}
