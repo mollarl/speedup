@@ -1,8 +1,36 @@
-# React + Vite
+# Speedup (Next.js)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Migracion a Next.js App Router con SSR para secciones de contenido y componentes cliente para interacciones.
 
-Currently, two official plugins are available:
+## Scripts
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- `npm run dev`: iniciar en desarrollo
+- `npm run build`: build de produccion (sin lint)
+- `npm run start`: servir build
+
+## Variables de entorno
+
+Variables server (no exponer al cliente):
+
+- `PSI_API_KEY`: API key de Google PageSpeed Insights
+- `BREVO_API_KEY`: API key de Brevo
+- `CONTACT_TO_EMAIL` (opcional)
+- `CONTACT_TO_NAME` (opcional)
+- `CONTACT_SENDER_EMAIL` (opcional)
+
+Variables publicas:
+
+- `NEXT_PUBLIC_GA_ID` (opcional)
+- `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` (opcional)
+
+## Arquitectura
+
+- `app/page.jsx`: composicion de la pagina
+- `app/components/Nav.jsx`: Server Component
+- `app/components/PorQue.jsx`: Server Component
+- `app/components/Servicios.jsx`: Server Component
+- `app/components/client/Header.jsx`: Client Component
+- `app/components/client/Contact.jsx`: Client Component
+- `app/api/pagespeed/route.js`: proxy server para PSI
+- `app/api/contact/route.js`: envio de contacto via Brevo
+- `middleware.js`: setea cookie `userLanguage` si no existe
