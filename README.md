@@ -2,6 +2,10 @@
 
 Migracion a Next.js App Router con SSR para secciones de contenido y componentes cliente para interacciones.
 
+## Requisitos
+
+- Node.js 24.x LTS
+
 ## Scripts
 
 - `npm run dev`: iniciar en desarrollo
