@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 
+export const maxDuration = 60;
+
 const PSI_API_URL = 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed';
+const PSI_TIMEOUT_MS = 55_000;
 
 function normalizeUrl(input) {
   if (!input || typeof input !== 'string') {
@@ -47,12 +50,29 @@ export async function POST(request) {
     key: apiKey,
   });
 
-  const response = await fetch(`${PSI_API_URL}?${params.toString()}`, {
-    method: 'GET',
-    cache: 'no-store',
-  });
+  let response;
 
-  const data = await response.json();
+  try {
+    response = await fetch(`${PSI_API_URL}?${params.toString()}`, {
+      method: 'GET',
+      cache: 'no-store',
+      signal: AbortSignal.timeout(PSI_TIMEOUT_MS),
+    });
+  } catch (error) {
+    if (error?.name === 'TimeoutError') {
+      return NextResponse.json(
+        { error: 'PageSpeed request timed out' },
+        { status: 504 },
+      );
+    }
+
+    return NextResponse.json(
+      { error: 'Unable to reach PageSpeed' },
+      { status: 502 },
+    );
+  }
+
+  const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
     return NextResponse.json(

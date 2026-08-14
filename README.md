@@ -13,10 +13,11 @@ Migracion a Next.js App Router con SSR para secciones de contenido y componentes
 Variables server (no exponer al cliente):
 
 - `PSI_API_KEY`: API key de Google PageSpeed Insights
-- `BREVO_API_KEY`: API key de Brevo
+- `SMTP_USER`: cuenta de Gmail usada para enviar el formulario
+- `SMTP_APP_PASSWORD`: contraseña de aplicación de Google
 - `CONTACT_TO_EMAIL` (opcional)
 - `CONTACT_TO_NAME` (opcional)
-- `CONTACT_SENDER_EMAIL` (opcional)
+- `CONTACT_SENDER_NAME` (opcional)
 
 Variables publicas:
 

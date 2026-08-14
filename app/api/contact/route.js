@@ -1,10 +1,15 @@
 import { NextResponse } from 'next/server';
+import nodemailer from 'nodemailer';
 
 export async function POST(request) {
-  const apiKey = process.env.BREVO_API_KEY;
+  const smtpUser = process.env.SMTP_USER;
+  const smtpPassword = process.env.SMTP_APP_PASSWORD;
 
-  if (!apiKey) {
-    return NextResponse.json({ error: 'Missing BREVO_API_KEY' }, { status: 500 });
+  if (!smtpUser || !smtpPassword) {
+    return NextResponse.json(
+      { error: 'Missing SMTP configuration' },
+      { status: 500 },
+    );
   }
 
   const body = await request.json().catch(() => ({}));
@@ -18,33 +23,39 @@ export async function POST(request) {
     return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
   }
 
-  const toEmail = process.env.CONTACT_TO_EMAIL || 'mollar.luciano@gmail.com';
+  const toEmail = process.env.CONTACT_TO_EMAIL || smtpUser;
   const toName = process.env.CONTACT_TO_NAME || 'Luciano Mollar';
-  const senderEmail = process.env.CONTACT_SENDER_EMAIL || toEmail;
+  const senderName = process.env.CONTACT_SENDER_NAME || 'Speedup Web';
 
-  const response = await fetch('https://api.brevo.com/v3/smtp/email', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'api-key': apiKey,
+  const transporter = nodemailer.createTransport({
+    host: 'smtp.gmail.com',
+    port: 465,
+    secure: true,
+    auth: {
+      user: smtpUser,
+      pass: smtpPassword,
     },
-    body: JSON.stringify({
-      sender: { name: firstName, email: senderEmail },
-      to: [{ email: toEmail, name: toName }],
+  });
+
+  try {
+    await transporter.sendMail({
+      from: { name: senderName, address: smtpUser },
+      to: { name: toName, address: toEmail },
+      replyTo: {
+        name: `${firstName} ${lastName || ''}`.trim(),
+        address: email,
+      },
       subject: `Mensaje de ${firstName} ${lastName || ''}`.trim(),
-      textContent: `
+      text: `
 Nombre: ${firstName} ${lastName || ''}
 Compañía: ${company}
 Email: ${email}
 Mensaje: ${message}
 `,
-    }),
-    cache: 'no-store',
-  });
-
-  if (!response.ok) {
-    const errorBody = await response.text();
-    return NextResponse.json({ error: `Brevo error: ${errorBody}` }, { status: 502 });
+    });
+  } catch (error) {
+    console.error('SMTP send failed', error);
+    return NextResponse.json({ error: 'Unable to send email' }, { status: 502 });
   }
 
   return NextResponse.json({ ok: true });
