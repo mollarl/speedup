@@ -22,11 +22,14 @@ Variables server (no exponer al cliente):
 - `CONTACT_TO_EMAIL` (opcional)
 - `CONTACT_TO_NAME` (opcional)
 - `CONTACT_SENDER_NAME` (opcional)
+- `RECAPTCHA_SECRET_KEY`: clave privada de reCAPTCHA v3
+- `RECAPTCHA_MIN_SCORE` (opcional, por defecto `0.5`)
+- `RECAPTCHA_ALLOWED_HOSTNAMES` (opcional, lista separada por comas)
 
 Variables publicas:
 
 - `NEXT_PUBLIC_GA_ID` (opcional)
-- `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` (opcional)
+- `NEXT_PUBLIC_RECAPTCHA_SITE_KEY`: clave pública de reCAPTCHA v3
 
 ## Arquitectura
 

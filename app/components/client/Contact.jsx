@@ -1,10 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { GoogleReCaptchaProvider } from 'react-google-recaptcha-v3';
+import {
+  GoogleReCaptchaProvider,
+  useGoogleReCaptcha,
+} from 'react-google-recaptcha-v3';
 import { useInteractive } from './interactive-context';
 
 const SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+const RECAPTCHA_ACTION = 'contact';
 
 const translations = {
   es: {
@@ -37,8 +41,8 @@ const translations = {
   },
 };
 
-export default function Contact() {
-  const { defaultMessage, language } = useInteractive();
+function ContactForm({ defaultMessage, language }) {
+  const { executeRecaptcha } = useGoogleReCaptcha();
   const [emailReturn, setEmailReturn] = useState({ text: null, status: null });
   const [isCaptchaVisible, setCaptchaVisible] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -46,7 +50,6 @@ export default function Contact() {
   const visibilityStyle = `.grecaptcha-badge{visibility:visible!important;}`;
   const formRef = useRef(null);
   const currentTranslations = translations[language] ?? translations.es;
-  const FormWrapper = SITE_KEY ? GoogleReCaptchaProvider : null;
 
   useEffect(() => {
     setMessageValue(defaultMessage || '');
@@ -56,30 +59,41 @@ export default function Contact() {
     event.preventDefault();
     setLoading(true);
 
-    const formData = {
-      firstName: event.target['first-name'].value,
-      lastName: event.target['last-name'].value,
-      company: event.target.company.value,
-      email: event.target.email.value,
-      message: messageValue,
-    };
+    try {
+      if (!executeRecaptcha) {
+        throw new Error('reCAPTCHA is not available');
+      }
 
-    const response = await fetch('/api/contact', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(formData),
-    });
+      const recaptchaToken = await executeRecaptcha(RECAPTCHA_ACTION);
+      const formData = {
+        firstName: event.target['first-name'].value,
+        lastName: event.target['last-name'].value,
+        company: event.target.company.value,
+        email: event.target.email.value,
+        message: messageValue,
+        recaptchaToken,
+      };
 
-    if (response.ok) {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) {
+        throw new Error('Contact request failed');
+      }
+
       setEmailReturn({ text: currentTranslations.main.return, status: 'success' });
       event.target.reset();
       setMessageValue('');
-    } else {
+    } catch {
       setEmailReturn({ text: currentTranslations.main.error, status: 'error' });
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   useEffect(() => {
@@ -255,8 +269,22 @@ export default function Contact() {
           <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">{currentTranslations.main.title}</h2>
           <p className="mt-2 text-lg leading-8 text-gray-600">{currentTranslations.main.text}</p>
         </div>
-        {FormWrapper ? <FormWrapper reCaptchaKey={SITE_KEY}>{formContent}</FormWrapper> : formContent}
+        {formContent}
       </div>
     </>
+  );
+}
+
+export default function Contact() {
+  const { defaultMessage, language } = useInteractive();
+
+  if (!SITE_KEY) {
+    return <ContactForm defaultMessage={defaultMessage} language={language} />;
+  }
+
+  return (
+    <GoogleReCaptchaProvider reCaptchaKey={SITE_KEY}>
+      <ContactForm defaultMessage={defaultMessage} language={language} />
+    </GoogleReCaptchaProvider>
   );
 }
