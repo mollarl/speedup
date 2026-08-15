@@ -91,14 +91,32 @@ export default function Nosotros({ language }) {
               </li>
               <li className="mb-0">
                 <h4 className="text-lg text-black font-semibold">Medium</h4>
-                <a
-                  className="text-sm text-sky-600 hover:text-sky-400"
-                  href="https://mollar-luciano.medium.com/how-agrofy-optimised-core-web-vitals-and-improved-business-metrics-2f73311bca"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Optimised Core Web Vitals and Improved Business Metrics
-                </a>
+                <div className="mt-1 space-y-3">
+                  <a
+                    className="block text-sm text-sky-600 hover:text-sky-400"
+                    href="https://mollar-luciano.medium.com/la-cooperaci%C3%B3n-de-la-m%C3%A1quina-por-qu%C3%A9-los-llms-son-excelentes-copilotos-para-trabajar-en-web-105478a37e28"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    La cooperación de la máquina: Por qué los LLMs son excelentes copilotos para trabajar en web performance
+                  </a>
+                  <a
+                    className="block text-sm text-sky-600 hover:text-sky-400"
+                    href="https://mollar-luciano.medium.com/el-sesgo-de-la-m%C3%A1quina-por-qu%C3%A9-los-llms-no-entienden-el-rendimiento-web-centrado-en-el-usuario-0184b889dab8"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    El sesgo de la máquina: Por qué los LLMs no entienden el rendimiento web centrado en el usuario
+                  </a>
+                  <a
+                    className="block text-sm text-sky-600 hover:text-sky-400"
+                    href="https://mollar-luciano.medium.com/how-agrofy-optimised-core-web-vitals-and-improved-business-metrics-2f73311bca"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Optimised Core Web Vitals and Improved Business Metrics
+                  </a>
+                </div>
               </li>
             </ul>
           </div>
