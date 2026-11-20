@@ -1,119 +1,185 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { IconIdea } from '../../../src/components/Icons';
-import { useInteractive } from './interactive-context';
+import { useEffect, useState } from "react";
+import { IconIdea } from "../../../src/components/Icons";
+import { useInteractive } from "./interactive-context";
 
 const translations = {
   es: {
-    main: {
-      title: 'Speed up your website. ',
-      title2: 'acelera tu sitio',
-      text: 'Mejorá la experiencia de los usuarios, el posicionamiento en buscadores y reduce el costo por transacción. ',
-      text2: 'Te ayudamos a incrementar la interacción con los clientes y a mejorar las ventas al hacer que tu sitio sea más rápido y estable.',
-      question: 'Qué tan rápido es tu sitio?',
-      placeholder: 'https://www.ejemplo.com',
-      btn: 'ANALIZAR',
-    },
+    eyebrow: "COPILOTO DIGITAL PARA TU EMPRESA",
+    title: "Dale impulso a tu negocio.",
+    title2: "La tecnología puede hacer mucho más.",
+    text: "Speedup conecta estrategia, desarrollo y automatización para que tu empresa avance con menos fricción y más foco en lo que importa.",
+    primary: "Explorar automatización",
+    secondary: "Medir mi sitio",
+    proof: ["Desarrollo web", "Automatización IA", "Performance", "SEO + GEO"],
+    flowTitle: "Flujo inteligente",
+    live: "EN VIVO",
+    flowInput: "Pedido recibido",
+    flowInputMeta: "WhatsApp · tienda",
+    flowAi: "Agente IA",
+    flowAiMeta: "interpreta y decide",
+    flowOutput: "Acción ejecutada",
+    flowOutputMeta: "stock · CRM · equipo",
+    flowFooter: "Procesos que siguen avanzando, incluso cuando vos no estás.",
+    checkTitle: "¿Tu web está acompañando el crecimiento?",
+    checkText:
+      "Medí el rendimiento de tu sitio y detectá oportunidades concretas para mejorar la experiencia.",
+    question: "Pegá la URL de tu sitio",
+    placeholder: "https://www.tuempresa.com",
+    btn: "Analizar",
     dyn: {
-      mail_msg: 'Hola, realicé una prueba de rendimiento sobre',
-      mail_msg2: 'con estos resultados',
-      mail_msg3: 'Quisiera que me contacten para revisar las oportunidades de optimización.',
-      status_title: 'Tu web demora en cargar unos',
-      status_slow: 'es algo lento pero no te preocupes, hay mucho que podemos hacer para acelerarlo.',
-      status_avg: 'la experiencia no es muy rápida, pero hay muchas cosas que podemos hacer para acelerarlo.',
-      status_fast: 'es una buena velocidad de carga. Podemos enfocarnos en las otras métricas y recomendaciones.',
-      status_superfast: 'vuela!',
-      btn_details: 'Mostrar detalles',
-      btn_calc: 'Volver a calcular',
-      btn_opti: 'Optimizar esta web',
+      mail_msg: "Hola, realicé una prueba de rendimiento sobre",
+      mail_msg2: "con estos resultados",
+      mail_msg3:
+        "Quisiera que me contacten para revisar las oportunidades de optimización.",
+      status_title: "Tu web demora en cargar unos",
+      status_slow:
+        "es algo lento, pero hay mucho que podemos hacer para acelerarlo.",
+      status_avg:
+        "la experiencia todavía puede ser más fluida, y hay varias oportunidades para mejorarla.",
+      status_fast:
+        "es una buena velocidad de carga. Podemos enfocarnos en las otras métricas y recomendaciones.",
+      status_superfast: "¡vuela!",
+      btn_details: "Ver diagnóstico",
+      btn_calc: "Analizar otra URL",
+      btn_opti: "Quiero optimizarla",
     },
     modal: {
-      subtitle: 'Prueba realizada sobre el sitio:',
-      title: 'Tu web demora en cargar unos',
-      section_title: 'Puntaje general',
-      section_title2: 'Así es como fue cargándose tu sitio',
-      section_title3: 'Estos son algunos de los problemas que encontramos',
+      subtitle: "Prueba realizada sobre el sitio:",
+      title: "Tu web demora en cargar unos",
+      section_title: "Puntaje general",
+      section_title2: "Así fue cargándose tu sitio",
+      section_title3: "Oportunidades encontradas",
     },
     loader: {
-      text: 'Estamos analizando tu sitio',
-      text2: 'Esto puede demorar un rato, mientras te cuento algunas curiosidades:',
-      text3: 'Si querés podés seguir navegando la web, cuando esté completa la auditoría te mostramos el resultado.',
+      text: "Estamos analizando tu sitio",
+      text2: "Mientras esperamos, una idea para llevarte:",
+      text3:
+        "Podés seguir navegando. Cuando termine la auditoría te mostramos el resultado.",
     },
-    stats: [
-      { name: 'Incremento en conversiones bajando a menos de 3 segundos la carga.', value: '50%' },
-      { name: 'Aumento en la retención de usuarios al mejorar la velocidad del sitio en un 20%.', value: '3x' },
-      { name: 'Más probable que un cliente recomiende tu sitio si carga en menos de 2.5 segundos.', value: '70%' },
-      { name: 'Reducción en la tasa de rebote al optimizar el LCP a 2 segundos.', value: '30%' },
-    ],
     facts: [
-      { fact: 'Bajar el tiempo de carga inicial aumenta las conversiones y ventas al mejorar la experiencia del usuario.' },
-      { fact: 'Reducir el tiempo de respuesta disminuye la tasa de rebote, manteniendo a los usuarios en tu sitio por más tiempo.' },
-      { fact: 'Mejorar la estabilidad visual optimiza la clasificación en motores de búsqueda como Google.' },
-      { fact: 'Optimizar el uso del servidor disminuye los costos de infraestructura.' },
-      { fact: 'Aumentar la velocidad de carga incrementa la satisfacción del cliente, impulsando la lealtad y retención.' },
-      { fact: 'Reducir los tiempos de carga reduce la necesidad de soporte técnico por problemas de carga.' },
-      { fact: 'Optimizar el tiempo de carga en dispositivos móviles acelera la accesibilidad.' },
-      { fact: 'Reducir el tiempo de carga inicial incrementa el tráfico orgánico al hacer tu sitio más rápido y visible.' },
-      { fact: 'Facilitar la navegación y mejorar el tiempo de respuesta aumenta la tasa de conversión.' },
-      { fact: 'Reducir el tiempo de carga inicial aumenta las posibilidades de compartir en redes sociales, generando más tráfico.' },
+      {
+        fact: "Cada segundo de espera es una oportunidad para mejorar la experiencia de tus clientes.",
+      },
+      {
+        fact: "La velocidad, la accesibilidad y la estabilidad trabajan juntas para construir confianza.",
+      },
+      {
+        fact: "Una web saludable es una base más sólida para SEO, campañas y automatizaciones.",
+      },
+      {
+        fact: "La mejor optimización empieza por entender qué está frenando a las personas.",
+      },
     ],
   },
   en: {
-    main: {
-      title: 'Speed up your website, ',
-      title2: 'improve experiences',
-      text: 'Improve user experience, search engine ranking, and reduce transaction costs. ',
-      text2: 'We help you increase customer interaction and boost sales by making your site faster and more stable.',
-      question: 'How fast is your site?',
-      placeholder: 'https://www.example.com',
-      btn: 'ANALYZE',
-    },
+    eyebrow: "YOUR DIGITAL COPILOT",
+    title: "Give your business momentum.",
+    title2: "Technology can do much more.",
+    text: "Speedup connects strategy, development and automation so your company can move with less friction and more focus on what matters.",
+    primary: "Explore automation",
+    secondary: "Measure my site",
+    proof: ["Web development", "AI automation", "Performance", "SEO + GEO"],
+    flowTitle: "Intelligent flow",
+    live: "LIVE",
+    flowInput: "Order received",
+    flowInputMeta: "WhatsApp · store",
+    flowAi: "AI agent",
+    flowAiMeta: "interprets and decides",
+    flowOutput: "Action executed",
+    flowOutputMeta: "stock · CRM · team",
+    flowFooter: "Processes that keep moving, even when you are away.",
+    checkTitle: "Is your website keeping up with growth?",
+    checkText:
+      "Measure your site performance and find concrete opportunities to improve the experience.",
+    question: "Paste your website URL",
+    placeholder: "https://www.yourcompany.com",
+    btn: "Analyze",
     dyn: {
-      mail_msg: 'Hello, I conducted a performance test on',
-      mail_msg2: 'with these results:',
-      mail_msg3: 'I would like to be contacted to review optimization opportunities.',
-      status_title: 'Your website takes about',
-      status_slow: 'to load, which is a bit slow, but don’t worry, there’s much we can do to speed it up.',
-      status_avg: 'to load, the experience isn’t very fast, but there are many things we can do to improve it.',
-      status_fast: 'to load. It’s a good load speed. We can focus on other metrics and recommendations.',
-      status_superfast: 'It’s blazing fast!',
-      btn_details: 'Show details',
-      btn_calc: 'Recalculate',
-      btn_opti: 'Optimize this website',
+      mail_msg: "Hello, I ran a performance test on",
+      mail_msg2: "with these results",
+      mail_msg3:
+        "I would like to be contacted to review optimization opportunities.",
+      status_title: "Your website takes about",
+      status_slow: "to load, but there is a lot we can do to speed it up.",
+      status_avg:
+        "to load, and there are several opportunities to make it smoother.",
+      status_fast:
+        "to load. It is a good speed; we can focus on other metrics and recommendations.",
+      status_superfast: "It flies!",
+      btn_details: "View diagnosis",
+      btn_calc: "Analyze another URL",
+      btn_opti: "I want to optimize it",
     },
     modal: {
-      subtitle: 'Test performed on the site:',
-      title: 'Your website takes about',
-      section_title: 'Overall score',
-      section_title2: 'Here’s how your site loaded',
-      section_title3: 'These are some of the issues we found',
+      subtitle: "Test performed on the site:",
+      title: "Your website takes about",
+      section_title: "Overall score",
+      section_title2: "Here is how your site loaded",
+      section_title3: "Opportunities found",
     },
     loader: {
-      text: 'We are analyzing your site',
-      text2: 'This may take a while; in the meantime, here are some interesting facts:',
-      text3: 'If you want, you can continue browsing the web. When the audit is complete, we’ll show you the results.',
+      text: "We are analyzing your site",
+      text2: "While we wait, here is an idea to take with you:",
+      text3:
+        "You can keep browsing. We will show you the result when the audit is complete.",
     },
-    stats: [
-      { name: 'Increase conversions by reducing load time to under 3 seconds.', value: '50%' },
-      { name: 'Boost user retention by improving site speed by 20%.', value: '3x' },
-      { name: 'More likely for a customer to recommend your site if it loads in under 2.5 seconds.', value: '70%' },
-      { name: 'Decrease bounce rate by optimizing LCP to 2 seconds.', value: '30%' },
-    ],
     facts: [
-      { fact: 'Lowering initial load time increases conversions and sales by improving user experience.' },
-      { fact: 'Reducing response time decreases bounce rate, keeping users on your site longer.' },
-      { fact: 'Improving visual stability optimizes rankings in search engines like Google.' },
-      { fact: 'Optimizing server usage reduces infrastructure costs.' },
-      { fact: 'Increasing load speed boosts customer satisfaction, driving loyalty and retention.' },
-      { fact: 'Reducing load times lowers the need for technical support due to loading issues.' },
-      { fact: 'Optimizing load time on mobile devices speeds up accessibility.' },
-      { fact: 'Reducing initial load time increases organic traffic by making your site faster and more visible.' },
-      { fact: 'Facilitating navigation and improving response time increases conversion rates.' },
-      { fact: 'Reducing initial load time enhances the likelihood of social media sharing, generating more traffic.' },
+      {
+        fact: "Every second of waiting is an opportunity to improve your customers’ experience.",
+      },
+      {
+        fact: "Speed, accessibility and stability work together to build trust.",
+      },
+      {
+        fact: "A healthy website is a stronger base for SEO, campaigns and automations.",
+      },
+      {
+        fact: "The best optimization starts by understanding what is slowing people down.",
+      },
     ],
   },
 };
+
+function FlowIcon({ type }) {
+  if (type === "spark") {
+    return (
+      <span className="flow-icon flow-icon--spark" aria-hidden="true">
+        ✦
+      </span>
+    );
+  }
+
+  if (type === "input") {
+    return (
+      <span className="flow-icon" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+        >
+          <path d="M4 5.5h16v13H4z" />
+          <path d="M8 9h8M8 13h5" />
+        </svg>
+      </span>
+    );
+  }
+
+  return (
+    <span className="flow-icon flow-icon--output" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      >
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </span>
+  );
+}
 
 export default function Header() {
   const [lighthouseResult, setLighthouseResult] = useState(null);
@@ -126,10 +192,10 @@ export default function Header() {
   const { setDefaultMessage, language } = useInteractive();
   const currentTranslations = translations[language] ?? translations.es;
 
-  const handelSubmit = (event) => {
+  const handleSubmit = (event) => {
     event.preventDefault();
     const formData = new FormData(event.target);
-    const url = formData.get('url');
+    const url = formData.get("url");
     if (!url) return;
     fetchData(url);
   };
@@ -138,6 +204,8 @@ export default function Header() {
     event.preventDefault();
     setMetrics(null);
     setLighthouseResult(null);
+    setDiagnostics(null);
+    setLoaderText(undefined);
     setError(null);
   };
 
@@ -153,36 +221,30 @@ export default function Header() {
 
     setDefaultMessage(message);
     setModal(false);
-    window.history.replaceState(null, '', '/#contact');
-    document.getElementById('contact')?.scrollIntoView();
+    window.history.replaceState(null, "", "/#contact");
+    document.getElementById("contact")?.scrollIntoView();
   };
 
   const fetchData = async (url) => {
     setModal(true);
     setLoading(true);
     setError(null);
+    setLoaderText(undefined);
 
     try {
-      const response = await fetch('/api/pagespeed', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+      const response = await fetch("/api/pagespeed", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url }),
       });
 
-      if (!response.ok) {
-        throw new Error('Unable to run PageSpeed analysis');
-      }
+      if (!response.ok) throw new Error("Unable to run PageSpeed analysis");
 
       const json = await response.json();
       setLighthouseResult(json.lighthouseResult ?? null);
-
-      if (!modal) {
-        setModal(true);
-      }
+      setModal(true);
     } catch (fetchError) {
-      setError(fetchError.message || 'Request failed');
+      setError(fetchError.message || "Request failed");
     } finally {
       setLoading(false);
     }
@@ -193,32 +255,38 @@ export default function Header() {
 
     const diag = [];
     const findItems = (obj) => {
-      if (obj && typeof obj === 'object') {
-        for (const key in obj) {
-          if (typeof obj[key] === 'object') {
-            findItems(obj[key]);
-          }
-          if (key === 'scoreDisplayMode' && obj[key] === 'metricSavings') {
+      if (obj && typeof obj === "object") {
+        Object.keys(obj).forEach((key) => {
+          if (typeof obj[key] === "object") findItems(obj[key]);
+          if (key === "scoreDisplayMode" && obj[key] === "metricSavings")
             diag.push(obj);
-          }
-        }
+        });
       }
     };
     findItems(lighthouseResult);
 
+    const audits = lighthouseResult.audits;
     const lighthouseMetrics = {
-      fcp: parseFloat(lighthouseResult.audits['first-contentful-paint'].numericValue / 1000).toFixed(2),
-      fcpDisplay: lighthouseResult.audits['first-contentful-paint'].displayValue,
-      cls: lighthouseResult.audits['cumulative-layout-shift'].numericValue,
-      clsDisplay: lighthouseResult.audits['cumulative-layout-shift'].displayValue,
-      tbt: parseFloat(lighthouseResult.audits['total-blocking-time'].numericValue / 1000).toFixed(2),
-      tbtDisplay: lighthouseResult.audits['total-blocking-time'].displayValue,
-      lcp: parseFloat(lighthouseResult.audits['largest-contentful-paint'].numericValue / 1000).toFixed(2),
-      lcpDisplay: lighthouseResult.audits['largest-contentful-paint'].displayValue,
+      fcp: parseFloat(
+        audits["first-contentful-paint"].numericValue / 1000,
+      ).toFixed(2),
+      fcpDisplay: audits["first-contentful-paint"].displayValue,
+      cls: audits["cumulative-layout-shift"].numericValue,
+      clsDisplay: audits["cumulative-layout-shift"].displayValue,
+      tbt: parseFloat(
+        audits["total-blocking-time"].numericValue / 1000,
+      ).toFixed(2),
+      tbtDisplay: audits["total-blocking-time"].displayValue,
+      lcp: parseFloat(
+        audits["largest-contentful-paint"].numericValue / 1000,
+      ).toFixed(2),
+      lcpDisplay: audits["largest-contentful-paint"].displayValue,
       score: parseInt(lighthouseResult.categories.performance.score * 100, 10),
-      screen: lighthouseResult.audits['final-screenshot'].details.data,
-      screenTns: lighthouseResult.audits['screenshot-thumbnails'].details.items,
-      finalUrl: lighthouseResult.finalUrl.replace(/^https?:\/\//, '').replace(/\/+$/, ''),
+      screen: audits["final-screenshot"]?.details?.data,
+      screenTns: audits["screenshot-thumbnails"]?.details?.items ?? [],
+      finalUrl: lighthouseResult.finalUrl
+        .replace(/^https?:\/\//, "")
+        .replace(/\/+$/, ""),
     };
 
     setMetrics(lighthouseMetrics);
@@ -229,287 +297,362 @@ export default function Header() {
     let intervalId;
 
     if (modal && !metrics) {
-      if (!loaderText) {
-        setLoaderText(currentTranslations.facts[Math.floor(Math.random() * 10)].fact);
-      }
-
+      if (!loaderText) setLoaderText(currentTranslations.facts[0].fact);
       intervalId = setInterval(() => {
-        const number = Math.floor(Math.random() * 10);
+        const number = Math.floor(
+          Math.random() * currentTranslations.facts.length,
+        );
         setLoaderText(currentTranslations.facts[number].fact);
       }, 8000);
     }
 
     return () => {
-      if (intervalId) {
-        clearInterval(intervalId);
-      }
+      if (intervalId) clearInterval(intervalId);
     };
   }, [modal, metrics, loaderText, currentTranslations]);
 
   useEffect(() => {
-    document.body.style.overflow = modal ? 'hidden' : 'auto';
+    document.body.style.overflow = modal ? "hidden" : "auto";
     return () => {
-      document.body.style.overflow = 'auto';
+      document.body.style.overflow = "auto";
     };
   }, [modal]);
 
-  const statusLCP = (value) => {
-    if (value > 4) return 'slow';
-    if (value > 2.5) return 'avg';
-    return 'fast';
-  };
-
-  const statusCLS = (value) => {
-    if (value > 0.25) return 'slow';
-    if (value > 0.1) return 'avg';
-    return 'fast';
-  };
-
-  const statusTBT = (value) => {
-    if (value > 0.6) return 'slow';
-    if (value > 0.2) return 'avg';
-    return 'fast';
-  };
-
-  const statusSCORE = (value) => {
-    if (value < 50) return 'slow';
-    if (value < 90) return 'avg';
-    if (value === 100) return 'superfast';
-    return 'fast';
-  };
+  const statusLCP = (value) =>
+    value > 4 ? "slow" : value > 2.5 ? "avg" : "fast";
+  const statusCLS = (value) =>
+    value > 0.25 ? "slow" : value > 0.1 ? "avg" : "fast";
+  const statusTBT = (value) =>
+    value > 0.6 ? "slow" : value > 0.2 ? "avg" : "fast";
+  const statusSCORE = (value) =>
+    value < 50
+      ? "slow"
+      : value < 90
+        ? "avg"
+        : value === 100
+          ? "superfast"
+          : "fast";
 
   return (
     <>
-      <div className="relative isolate overflow-hidden bg-gray-900 py-24 sm:py-32">
-        <div
-          aria-hidden="true"
-          className="hidden sm:absolute sm:-top-10 sm:right-1/2 sm:-z-10 sm:mr-10 sm:block sm:transform-gpu sm:blur-3xl"
-        >
-          <div
-            style={{
-              clipPath:
-                'polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)',
-            }}
-            className="aspect-[1097/845] w-[68.5625rem] bg-gradient-to-tr from-[#ffd226] to-[#776fff] opacity-20"
-          />
-        </div>
-        <div
-          aria-hidden="true"
-          className="absolute -top-52 left-1/2 -z-10 -translate-x-1/2 transform-gpu blur-3xl sm:top-[-28rem] sm:ml-16 sm:translate-x-0 sm:transform-gpu"
-        >
-          <div
-            style={{
-              clipPath:
-                'polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)',
-            }}
-            className="aspect-[1097/845] w-[68.5625rem] bg-gradient-to-tr from-[#ffd226] to-[#776fff] opacity-20"
-          />
-        </div>
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mx-auto lg:mx-0 lg:flex lg:items-center lg:space-x-8">
-            <div className="lg:flex-1 lg:w-3/6">
-              <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">
-                {currentTranslations.main.title}
-                <span className="text-amber-400">{currentTranslations.main.title2}</span>
+      <header
+        id="inicio"
+        className="hero-shell relative isolate overflow-hidden"
+      >
+        <div aria-hidden="true" className="hero-grid-lines" />
+        <div aria-hidden="true" className="hero-orb hero-orb--one" />
+        <div aria-hidden="true" className="hero-orb hero-orb--two" />
+
+    <div className="relative mx-auto max-w-7xl px-6 pb-16 pt-20 sm:pb-24 sm:pt-20 lg:px-8 lg:pt-24">
+          <div className="grid items-center gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
+            <div className="max-w-3xl" data-reveal="up">
+              <div className="hero-kicker">
+                <span className="hero-kicker__dot" />
+                {currentTranslations.eyebrow}
+              </div>
+              <h1 className="mt-7 text-5xl font-semibold tracking-[-0.055em] text-white sm:text-7xl lg:mt-4">
+                {currentTranslations.title}{" "}
+                <span className="hero-title-accent">
+                  {currentTranslations.title2}
+                </span>
               </h1>
-              <h2 className="mt-6 text-lg leading-8 text-gray-300">
-                {currentTranslations.main.text}
-                <span className="text-white">{currentTranslations.main.text2}</span>
-              </h2>
+              <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl lg:mt-5">
+                {currentTranslations.text}
+              </p>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row lg:mt-6">
+                <a href="#servicios" className="btn-primary justify-center">
+                  {currentTranslations.primary}
+                </a>
+                <a href="#performance" className="btn-ghost justify-center">
+                  {currentTranslations.secondary}
+                </a>
+              </div>
+              <div className="mt-10 flex flex-wrap gap-x-5 gap-y-3 border-t border-white/10 pt-5 text-sm text-slate-400 lg:mt-6 lg:pt-4">
+                {currentTranslations.proof.map((item) => (
+                  <span key={item} className="inline-flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                    {item}
+                  </span>
+                ))}
+              </div>
             </div>
 
-            <div className="mt-8 lg:mt-0 flex-none lg:w-3/6 sm:px-16">
-              <form className="bg-white/20 p-6 pt-4 rounded-lg text-white" onSubmit={handelSubmit}>
-                <label htmlFor="url" className="block text-base sm:text-xl font-medium leading-6 text-white mb-2">
-                  {currentTranslations.main.question}
+            <div className="hero-visual" data-reveal="slide-left">
+              <div className="flow-canvas">
+                <svg
+                  className="flow-lines"
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path d="M28 25 C44 25 54 42 72 50" />
+                  <path d="M72 55 C55 62 46 78 28 83" />
+                </svg>
+                <div className="flow-node flow-node--input">
+                  <FlowIcon type="input" />
+                  <div>
+                    <strong>{currentTranslations.flowInput}</strong>
+                    <small>{currentTranslations.flowInputMeta}</small>
+                  </div>
+                </div>
+                <div className="flow-node flow-node--ai">
+                  <FlowIcon type="spark" />
+                  <div>
+                    <strong>{currentTranslations.flowAi}</strong>
+                    <small>{currentTranslations.flowAiMeta}</small>
+                  </div>
+                </div>
+                <div className="flow-node flow-node--output">
+                  <FlowIcon type="output" />
+                  <div>
+                    <strong>{currentTranslations.flowOutput}</strong>
+                    <small>{currentTranslations.flowOutputMeta}</small>
+                  </div>
+                </div>
+                <div className="flow-pill flow-pill--one">clasifica</div>
+                <div className="flow-pill flow-pill--two">resuelve</div>
+              </div>
+              <div className="hero-visual__footer">
+                <span className="hero-status-dot" />
+                {currentTranslations.flowFooter}
+                <span className="hero-visual__arrow">↗</span>
+              </div>
+            </div>
+          </div>
+
+          <section
+            id="performance"
+            className="performance-check mt-20"
+            data-reveal="up"
+          >
+            <div className="grid items-center gap-7 lg:grid-cols-[0.85fr_1.15fr]">
+              <div>
+                <p className="eyebrow eyebrow--dark">PERFORMANCE LAB</p>
+                <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                  {currentTranslations.checkTitle}
+                </h2>
+                <p className="mt-3 max-w-xl text-sm leading-6 text-slate-400">
+                  {currentTranslations.checkText}
+                </p>
+              </div>
+              <form className="performance-form" onSubmit={handleSubmit}>
+                <label htmlFor="url" className="sr-only">
+                  {currentTranslations.question}
                 </label>
                 {metrics ? (
-                  <>
-                    <p>
-                      {currentTranslations.dyn.status_title}{' '}
-                      <span className={`color-${statusLCP(metrics.lcp)}`}>{metrics.lcp}s,&nbsp;</span>
-                      {statusLCP(metrics.lcp) === 'slow' && currentTranslations.dyn.status_slow}
-                      {statusLCP(metrics.lcp) === 'avg' && currentTranslations.dyn.status_avg}
-                      {statusLCP(metrics.lcp) === 'fast' &&
-                        (statusSCORE(metrics.score) === 'superfast'
-                          ? currentTranslations.dyn.status_superfast
-                          : currentTranslations.dyn.status_fast)}
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="text-sm leading-6 text-slate-200">
+                      {currentTranslations.dyn.status_title}{" "}
+                      <span
+                        className={`font-semibold color-${statusLCP(metrics.lcp)}`}
+                      >
+                        {metrics.lcp}s
+                      </span>{" "}
+                      {statusLCP(metrics.lcp) === "slow"
+                        ? currentTranslations.dyn.status_slow
+                        : statusLCP(metrics.lcp) === "avg"
+                          ? currentTranslations.dyn.status_avg
+                          : statusSCORE(metrics.score) === "superfast"
+                            ? currentTranslations.dyn.status_superfast
+                            : currentTranslations.dyn.status_fast}
                     </p>
-
-                    <button
-                      className="text-sm uppercase rounded-md py-2 mt-4 border-0 bg-amber-400 hover:bg-amber-400/80 px-4 text-gray-800 mr-4"
-                      onClick={() => {
-                        setModal(true);
-                      }}
-                      type="button"
-                    >
-                      {currentTranslations.dyn.btn_details}
-                    </button>
-                    <button
-                      className="text-sm uppercase rounded-md py-2 mt-4 border-0 px-4 text-amber-400 hover:text-black hover:bg-amber-400/80"
-                      onClick={handleReCalc}
-                    >
-                      {currentTranslations.dyn.btn_calc}
-                    </button>
-                  </>
+                    <div className="flex shrink-0 gap-2">
+                      <button
+                        className="btn-primary btn-primary--small"
+                        onClick={() => setModal(true)}
+                        type="button"
+                      >
+                        {currentTranslations.dyn.btn_details}
+                      </button>
+                      <button
+                        className="btn-ghost btn-ghost--small"
+                        onClick={handleReCalc}
+                      >
+                        {currentTranslations.dyn.btn_calc}
+                      </button>
+                    </div>
+                  </div>
                 ) : (
-                  <div className={`relative mt-2 rounded-md shadow-sm ${loading ? 'opacity-50' : ''}`}>
+                  <div
+                    className={`performance-input ${loading ? "opacity-60" : ""}`}
+                  >
                     <input
                       id="url"
                       name="url"
                       type="url"
-                      placeholder={currentTranslations.main.placeholder}
-                      className="block w-full bg-white/80 rounded-md border-0 py-1.5 px-4 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-amber-400 sm:text-sm sm:leading-6"
+                      required
+                      placeholder={currentTranslations.placeholder}
                       disabled={loading}
                     />
-                    <div className="absolute inset-y-0 right-0 flex items-center">
-                      <button className="h-full text-xs sm:text-sm rounded-r-md border-0 bg-amber-400 hover:bg-amber-400/80 px-4 text-gray-800" disabled={loading}>
-                        {currentTranslations.main.btn}
-                      </button>
-                    </div>
+                    <button type="submit" disabled={loading}>
+                      {currentTranslations.btn}
+                    </button>
                   </div>
                 )}
-                {error ? <p className="mt-3 text-red-300 text-sm">{error}</p> : null}
+                {error ? (
+                  <p className="mt-3 text-sm text-rose-300">{error}</p>
+                ) : null}
               </form>
             </div>
-          </div>
+          </section>
 
-          <div className="mx-auto mt-10 max-w-2xl lg:mx-0 lg:max-w-none">
-            <dl className="mt-16 grid grid-cols-1 gap-8 sm:mt-20 sm:grid-cols-2 lg:grid-cols-4">
-              {currentTranslations.stats.map((stat, index) => (
-                <div key={stat.name} className="flex flex-col" data-reveal="up" data-reveal-delay={index + 1}>
-                  <dd className="text-2xl sm:text-4xl font-bold leading-9 tracking-tight text-amber-400">{stat.value}</dd>
-                  <dt className="text-sm sm:text-base leading-7 text-gray-300">{stat.name}</dt>
-                </div>
-              ))}
-            </dl>
+          <div className="mt-9 flex flex-wrap gap-3 text-xs text-slate-400 sm:gap-6 sm:text-sm">
+            <span className="hero-mini-proof">
+              <span className="hero-mini-proof__mark">✦</span> Estrategia +
+              ejecución
+            </span>
+            <span className="hero-mini-proof">
+              <span className="hero-mini-proof__mark">✦</span> Soluciones que se
+              integran
+            </span>
+            <span className="hero-mini-proof">
+              <span className="hero-mini-proof__mark">✦</span> Cerca de tu
+              equipo
+            </span>
           </div>
         </div>
-      </div>
+      </header>
+
       {modal && (
         <div
           className="__Modal"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Resultado de auditoría"
           onClick={(event) => {
-            if (event.target === event.currentTarget) {
-              setModal(false);
-            }
+            if (event.target === event.currentTarget) setModal(false);
           }}
         >
-          <div className="__ModalContent h-full overflow-hidden" onClick={(event) => event.stopPropagation()}>
-            <span
-              className="text-2xl sm:text-3xl absolute top-2 right-4 cursor-pointer"
-              onClick={() => {
-                setModal(false);
-              }}
+          <div
+            className="__ModalContent h-full overflow-hidden"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="modal-close"
+              aria-label="Cerrar"
+              onClick={() => setModal(false)}
             >
               &times;
-            </span>
+            </button>
             {metrics ? (
               <>
                 <button
-                  className="block text-lg font-semibold uppercase rounded-md py-2 mt-4 border-0 bg-amber-400/70 backdrop-blur-sm hover:bg-amber-400 text-gray-800 z-30 shadow-lg w-[calc(100%-1rem)] sm:w-auto absolute bottom-2 left-2 right-2 sm:bottom-8 sm:right-8 sm:left-auto sm:px-4"
+                  className="modal-cta"
                   onClick={handleOptim}
+                  type="button"
                 >
                   {currentTranslations.dyn.btn_opti}
                 </button>
-                <div className="overflow-auto h-full">
-                  <p className="text-sm sm:text-lg text-gray-400">
-                    {currentTranslations.modal.subtitle} <span className="text-amber-400">{metrics.finalUrl}</span>
+                <div className="overflow-auto pr-1">
+                  <p className="text-sm text-slate-400">
+                    {currentTranslations.modal.subtitle}{" "}
+                    <span className="text-amber-500">{metrics.finalUrl}</span>
                   </p>
-                  <h4 className="text-lg sm:text-xl my-4 sm:ml-2 sm:mb-8 text-center sm:text-left text-black font-semibold">
-                    {currentTranslations.modal.title}{' '}
-                    <span className={`color-${statusLCP(metrics.lcp)}`}>{metrics.lcp}s,&nbsp;</span>
-                    {statusLCP(metrics.lcp) === 'slow' && currentTranslations.dyn.status_slow}
-                    {statusLCP(metrics.lcp) === 'avg' && currentTranslations.dyn.status_avg}
-                    {statusLCP(metrics.lcp) === 'fast' &&
-                      (statusSCORE(metrics.score) === 'superfast'
-                        ? currentTranslations.dyn.status_fast
-                        : currentTranslations.dyn.status_fast)}
+                  <h4 className="my-5 text-lg font-semibold text-slate-900 sm:text-xl">
+                    {currentTranslations.modal.title}{" "}
+                    <span className={`color-${statusLCP(metrics.lcp)}`}>
+                      {metrics.lcp}s
+                    </span>
                   </h4>
-                  <div className="flex justify-between flex-col md:flex-row relative">
-                    <div className="w-full sm:mx-4">
-                      <dl className="flex flex-col sm:flex-row items-center justify-between text-center">
-                        <div className="mx-auto basis-1/4 border-b sm:border-b-0 sm:border-r">
-                          <dt className="text-base leading-7 text-gray-600">{currentTranslations.modal.section_title}</dt>
-                          <dd className={`text-4xl font-semibold tracking-tight sm:text-6xl color-${statusSCORE(metrics.score)}`}>
-                            {metrics.score}
-                          </dd>
-                        </div>
-                        <div className="mx-auto basis-1/4 border-b sm:border-b-0 sm:border-r">
-                          <dt className="text-base leading-7 text-gray-600">Largest Contentful Paint</dt>
-                          <dd className={`text-2xl font-semibold tracking-tight sm:text-4xl color-${statusLCP(metrics.lcp)}`}>
-                            {metrics.lcpDisplay}
-                          </dd>
-                        </div>
-                        <div className="mx-auto basis-1/4 border-b sm:border-b-0 sm:border-r">
-                          <dt className="text-base leading-7 text-gray-600">Cumulative Layout Shift</dt>
-                          <dd className={`text-2xl font-semibold tracking-tight sm:text-4xl color-${statusCLS(metrics.cls)}`}>
-                            {metrics.clsDisplay}
-                          </dd>
-                        </div>
-                        <div className="mx-auto basis-1/4">
-                          <dt className="text-base leading-7 text-gray-600">Total Bloking Time</dt>
-                          <dd className={`text-2xl font-semibold tracking-tight sm:text-4xl color-${statusTBT(metrics.tbt)}`}>
-                            {metrics.tbtDisplay}
-                          </dd>
-                        </div>
-                      </dl>
-                      <div className="mt-8 sm:mt-16">
-                        <h4 className="text-sm sm:text-xl sm:ml-2 mb-2 sm:mb-4 text-black font-semibold">
-                          {currentTranslations.modal.section_title2}
-                        </h4>
-                        <dl className="flex flex-row items-center justify-between relative text-center px-4 pb-4 overflow-hidden bg-gray-100 overflow-x-auto rounded-md shadow-md sm:shadow-lg">
-                          {metrics.screenTns.map((tn) => (
-                            <div key={tn.timestamp} className="mx-auto basis-1/8 my-3">
-                              <dt className="text-xs sm:text-sm font-semibold text-gray-500 relative mr-2">
-                                <div className="flex items-center justify-center shadow-md mb-2">
-                                  <img src={tn.data} width={60} height={120} className="border w-8 h-16 sm:h-32 sm:w-16" alt="thumbnail" />
-                                </div>
-                                <div className="absolute ml-2 sm:ml-6 rounded-full mt-1 w-4 h-4 bg-amber-400 z-10 drop-shadow-[0_1px_3px_rgba(0,0,0,0.25)]" />
-                              </dt>
-                            </div>
-                          ))}
-                          <hr className="absolute w-full border-b border-b-amber-400/30 bottom-4 left-0" />
-                        </dl>
-                      </div>
-                      <div className="mt-8 sm:mt-16">
-                        <h4 className="text-sm sm:text-xl sm:ml-2 mb-2 sm:mb-4 text-black font-semibold">
-                          {currentTranslations.modal.section_title3}
-                        </h4>
-                        {diagnostics.map(
-                          (item) =>
-                            item.displayValue && (
-                              <div className="p-4 bg-gray-100 rounded-md shadow-md mb-6" key={item.id}>
-                                <div className="text-base font-bold">{item.title}</div>
-                                <div className="text-sm font-semibold text-red-500">{item.displayValue}</div>
-                                <div className="text-sm text-gray-500 mt-2">
-                                  {item.description.replace(/\[.*?]|\(.*?\)/g, '')}
-                                </div>
+                  <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 text-center sm:grid-cols-4">
+                    <div className="metric-cell">
+                      <dt>{currentTranslations.modal.section_title}</dt>
+                      <dd
+                        className={`text-4xl color-${statusSCORE(metrics.score)}`}
+                      >
+                        {metrics.score}
+                      </dd>
+                    </div>
+                    <div className="metric-cell">
+                      <dt>Largest Contentful Paint</dt>
+                      <dd className={`color-${statusLCP(metrics.lcp)}`}>
+                        {metrics.lcpDisplay}
+                      </dd>
+                    </div>
+                    <div className="metric-cell">
+                      <dt>Cumulative Layout Shift</dt>
+                      <dd className={`color-${statusCLS(metrics.cls)}`}>
+                        {metrics.clsDisplay}
+                      </dd>
+                    </div>
+                    <div className="metric-cell">
+                      <dt>Total Blocking Time</dt>
+                      <dd className={`color-${statusTBT(metrics.tbt)}`}>
+                        {metrics.tbtDisplay}
+                      </dd>
+                    </div>
+                  </dl>
+                  <div className="mt-8">
+                    <h4 className="mb-3 text-sm font-semibold text-slate-900 sm:text-base">
+                      {currentTranslations.modal.section_title2}
+                    </h4>
+                    <div className="relative flex gap-2 overflow-x-auto rounded-2xl bg-slate-100 p-4">
+                      {metrics.screenTns.map((tn) => (
+                        <img
+                          key={tn.timestamp}
+                          src={tn.data}
+                          width={60}
+                          height={120}
+                          className="h-28 w-14 rounded border border-white object-cover shadow-sm"
+                          alt="Vista previa del sitio"
+                        />
+                      ))}
+                    </div>
+                  </div>
+                  <div className="mt-8 pb-24">
+                    <h4 className="mb-3 text-sm font-semibold text-slate-900 sm:text-base">
+                      {currentTranslations.modal.section_title3}
+                    </h4>
+                    {diagnostics.length ? (
+                      diagnostics.map(
+                        (item) =>
+                          item.displayValue && (
+                            <div
+                              className="mb-3 rounded-2xl bg-slate-100 p-4"
+                              key={item.id}
+                            >
+                              <div className="font-semibold text-slate-900">
+                                {item.title}
                               </div>
-                            ),
-                        )}
-                      </div>
-                    </div>
-                    <div>
-                      <div className="hidden md:block img-container border-2 border-white rounded-lg shadow-md sm:shadow-lg">
-                        <img src={metrics.screen} alt="Page screenshot" />
-                      </div>
-                    </div>
+                              <div className="mt-1 text-sm font-semibold text-rose-500">
+                                {item.displayValue}
+                              </div>
+                              <div className="mt-2 text-sm leading-6 text-slate-500">
+                                {item.description.replace(
+                                  /\[.*?]|\(.*?\)/g,
+                                  "",
+                                )}
+                              </div>
+                            </div>
+                          ),
+                      )
+                    ) : (
+                      <p className="text-sm text-slate-500">
+                        No encontramos oportunidades críticas en esta lectura.
+                      </p>
+                    )}
                   </div>
                 </div>
               </>
             ) : (
-              <div className="__Loader py-2 sm:py-10">
-                <p className="mb-6 text-xl sm:mb-8 sm:text-3xl">{currentTranslations.loader.text}</p>
+              <div className="__Loader py-6 sm:py-12">
+                <p className="mb-7 text-2xl font-semibold text-slate-900 sm:text-3xl">
+                  {currentTranslations.loader.text}
+                </p>
                 <div className="__LoaderProgress" />
-                <p className="mt-6 text-base sm:mt-8 sm:text-lg">{currentTranslations.loader.text2}</p>
-                {loaderText && (
-                  <div className="__LoaderTexts items-center w-full sm:w-5/6 h-48 sm:h-24 bg-gray-100 rounded-lg shadow-xl relative">
-                    <IconIdea classes="absolute top-4 left-3 h-6 w-6 sm:relative sm:h-8 sm:w-8 sm:top-auto sm:left-auto mr-2 fill-amber-400" />
-                    <p className="text-base w-full sm:text-lg text-black">{loaderText}</p>
+                <p className="mt-8 text-base text-slate-500">
+                  {currentTranslations.loader.text2}
+                </p>
+                {loaderText ? (
+                  <div className="__LoaderTexts">
+                    <IconIdea classes="h-7 w-7 shrink-0 fill-amber-400" />
+                    <p className="text-base text-slate-800">{loaderText}</p>
                   </div>
-                )}
-                <p className="text-xs mb-2 sm:mt-20 sm:text-sm">{currentTranslations.loader.text3}</p>
+                ) : null}
+                <p className="mt-12 text-xs text-slate-400 sm:text-sm">
+                  {currentTranslations.loader.text3}
+                </p>
               </div>
             )}
           </div>

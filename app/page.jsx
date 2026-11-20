@@ -19,8 +19,8 @@ export default async function Page() {
       <ScrollAnimations />
       <Nav language={language} />
       <Header />
-      <PorQue language={language} />
       <Servicios language={language} />
+      <PorQue language={language} />
       <Nosotros language={language} />
       <Contact />
       <Footer />

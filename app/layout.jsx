@@ -2,8 +2,8 @@ import './globals.css';
 import { getRequestLanguage } from './lib/language';
 
 export const metadata = {
-  title: 'Speedup your web',
-  description: 'Web performance optimization services',
+  title: 'Speedup — El copiloto digital para tu empresa',
+  description: 'Desarrollo web, automatización con IA, performance, QA, SEO y soluciones digitales integrales para hacer avanzar tu negocio.',
 };
 
 export default async function RootLayout({ children }) {

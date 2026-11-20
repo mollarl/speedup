@@ -3,38 +3,17 @@ import iso from '../../src/assets/speeduoISO.png';
 
 export default function Footer() {
   return (
-    <nav className="bg-gray-800 w-full z-30">
-      <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
-        <div className="relative flex h-36 items-center justify-between">
-          <div className="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
-            <a href="#" className="flex flex-shrink-0 items-center">
-              <Image alt="SpeedUp your web" src={iso} className="h-10 opacity-80 w-auto" loading="lazy" />
-            </a>
-            <div className="sm:ml-6">
-              <div className="flex space-x-4">
-                <a href="/core-web-vitals" className="rounded-md px-3 py-2 text-sm font-medium text-gray-200 hover:text-amber-400">
-                  Core Web Vitals
-                </a>
-                <a href="" className="rounded-md px-3 py-2 text-sm font-medium text-gray-200">
-                  Learn about web performance
-                </a>
-                <a href="" className="rounded-md px-3 py-2 text-sm font-medium text-gray-200">
-                  Why speed matters
-                </a>
-              </div>
-            </div>
+    <footer className="site-footer">
+      <div className="mx-auto max-w-7xl px-6 py-10 lg:px-8">
+        <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
+          <div>
+            <a href="#inicio" className="inline-flex items-center gap-3"><Image alt="Speedup" src={iso} className="h-10 w-auto opacity-90" loading="lazy" /><span className="text-sm font-semibold tracking-[0.16em] text-white">SPEEDUP</span></a>
+            <p className="mt-4 max-w-sm text-sm leading-6 text-slate-500">El copiloto digital para empresas que quieren avanzar con tecnología, criterio y velocidad.</p>
           </div>
-          <div className="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
-            <button
-              type="button"
-              className="relative rounded-full bg-gray-800 p-1 text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800"
-            >
-              <span className="absolute -inset-1.5" />
-              <span className="sr-only">View notifications</span>
-            </button>
-          </div>
+          <div className="flex flex-wrap gap-x-5 gap-y-3 text-sm text-slate-400"><a href="#servicios" className="hover:text-amber-400">Servicios</a><a href="#performance" className="hover:text-amber-400">Performance Lab</a><a href="#nosotros" className="hover:text-amber-400">Nosotros</a><a href="/core-web-vitals" className="hover:text-amber-400">Core Web Vitals</a></div>
         </div>
+        <div className="mt-10 flex flex-col justify-between gap-3 border-t border-white/10 pt-5 text-xs text-slate-600 sm:flex-row"><span>© {new Date().getFullYear()} Speedup. Todos los derechos reservados.</span><span>Patagonia · Argentina · remoto</span></div>
       </div>
-    </nav>
+    </footer>
   );
 }

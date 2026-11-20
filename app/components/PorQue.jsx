@@ -1,123 +1,75 @@
-import Image from 'next/image';
-import screen from '../../src/assets/img/rum.avif';
-import { IconUsers, IconMoreMoney, IconSaveMoney, IconSearch } from '../../src/components/Icons';
-
 const translations = {
   es: {
-    title: '¿Por qué optimizar?',
-    subtitle: 'Mejorá tu negocio',
-    text: 'Mejorar el rendimiento web y la experiencia del usuario es crucial para cualquier negocio que opera en línea.',
-    features: {
-      feature: {
-        title: 'Incremento en Ventas y Conversiones:',
-        text: 'Sitios más rápidos ofrecen una experiencia de usuario más fluida, lo que reduce la tasa de abandono. Mejorar el rendimiento web puede resultar una mejor tasa de retorno sobre la inversión (ROI).',
-      },
-      feature2: {
-        title: 'Mejora en el SEO y Visibilidad:',
-        text: 'Los motores de búsqueda como Google utilizan la velocidad del sitio como un factor de clasificación. Un sitio más rápido no solo mejora la experiencia del usuario, sino que también es más probable que aparezca en las primeras posiciones de los resultados de búsqueda.',
-      },
-      feature3: {
-        title: 'Reducción de Costos Operativos:',
-        text: 'Un sitio optimizado consume menos recursos, puede reducir los costos de infraestructura y mantenimiento.',
-      },
-      feature4: {
-        title: 'Mayor Retención y Lealtad del Cliente:',
-        text: 'Si un sitio carga rápidamente, es más probable que los usuarios regresen, lo que mejora la retención de clientes y su lealtad.',
-      },
-    },
+    eyebrow: 'UNA MIRADA INTEGRAL',
+    title: 'El crecimiento no debería frenarse por tareas manuales.',
+    text: 'Cuando cada herramienta vive por separado, el equipo termina haciendo de puente. Nosotros conectamos experiencia, tecnología y operación para que el negocio avance con una misma dirección.',
+    features: [
+      ['Más foco', 'Tu equipo recupera tiempo para resolver lo que realmente necesita criterio humano.'],
+      ['Más claridad', 'Los procesos dejan de depender de conversaciones perdidas y planillas que nadie actualiza.'],
+      ['Más confianza', 'Una base digital rápida, estable y medible hace que cada interacción se sienta mejor.'],
+    ],
+    visualEyebrow: 'TABLERO DE OPORTUNIDADES',
+    visualTitle: 'Del ruido a la señal',
+    visualText: 'Encontramos el próximo movimiento con una lectura de todo el sistema.',
+    signals: [['01', 'Tareas repetitivas', 'listas para automatizar', 'amber'], ['02', 'Puntos de fuga', 'en experiencia y conversión', 'violet'], ['03', 'Datos dispersos', 'para volver accionables', 'teal']],
   },
   en: {
-    title: 'Improve Your Business',
-    subtitle: 'Why Optimize?',
-    text: 'Improving web performance and user experience is crucial for any business operating online.',
-    features: {
-      feature: {
-        title: 'Increase Sales and Conversions:',
-        text: 'Faster sites provide a smoother user experience, which reduces abandonment rates and can lead to better return on investment (ROI).',
-      },
-      feature2: {
-        title: 'Improvement in SEO and Visibility:',
-        text: 'Search engines like Google use site speed as a ranking factor. A faster site not only enhances user experience but is also more likely to rank higher in search results.',
-      },
-      feature3: {
-        title: 'Reduction in Operating Costs:',
-        text: 'An optimized site consumes fewer resources, which can lower infrastructure and maintenance costs.',
-      },
-      feature4: {
-        title: 'Greater Customer Retention and Loyalty:',
-        text: 'A site that loads quickly is more likely to have returning users, improving customer retention and loyalty.',
-      },
-    },
+    eyebrow: 'AN INTEGRATED VIEW',
+    title: 'Growth should not be slowed down by manual work.',
+    text: 'When every tool lives apart, your team becomes the bridge. We connect experience, technology and operations so the business can move in one direction.',
+    features: [
+      ['More focus', 'Your team gets time back to solve the things that truly need human judgment.'],
+      ['More clarity', 'Processes stop depending on lost conversations and spreadsheets nobody updates.'],
+      ['More confidence', 'A fast, stable and measurable digital foundation improves every interaction.'],
+    ],
+    visualEyebrow: 'OPPORTUNITY BOARD',
+    visualTitle: 'From noise to signal',
+    visualText: 'We find the next move by reading the whole system.',
+    signals: [['01', 'Repetitive tasks', 'ready to automate', 'amber'], ['02', 'Drop-off points', 'in experience and conversion', 'violet'], ['03', 'Scattered data', 'ready to become actionable', 'teal']],
   },
 };
 
 export default function PorQue({ language }) {
   const t = translations[language] ?? translations.es;
 
-  const features = [
-    {
-      name: t.features.feature.title,
-      description: t.features.feature.text,
-      icon: IconMoreMoney,
-    },
-    {
-      name: t.features.feature2.title,
-      description: t.features.feature2.text,
-      icon: IconSearch,
-    },
-    {
-      name: t.features.feature3.title,
-      description: t.features.feature3.text,
-      icon: IconSaveMoney,
-    },
-    {
-      name: t.features.feature4.title,
-      description: t.features.feature4.text,
-      icon: IconUsers,
-    },
-  ];
-
   return (
-    <>
-      <a id="porqueoptimizar" />
-      <div className="overflow-hidden bg-white py-8 sm:py-16">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-2">
-            <div className="lg:pr-8 lg:pt-4" data-reveal="up">
-              <div className="lg:max-w-lg">
-                <h2 className="text-base font-semibold leading-7 text-amber-400">{t.subtitle}</h2>
-                <p className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">{t.title}</p>
-                <p className="mt-6 text-lg leading-8 text-gray-600">{t.text}</p>
-                <dl className="mt-10 max-w-xl space-y-8 text-base leading-7 text-gray-600 lg:max-w-none">
-                  {features.map((feature, index) => (
-                    <div
-                      key={feature.name}
-                      className="relative pl-9"
-                      data-reveal="up"
-                      data-reveal-delay={index + 1}
-                    >
-                      <dt className="inline font-semibold text-gray-900">
-                        <div className="absolute left-1 top-2 h-5 w-5 text-indigo-600">
-                          <feature.icon aria-hidden="true" />
-                        </div>
-                        {feature.name}
-                      </dt>{' '}
-                      <dd className="inline">{feature.description}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
+    <section id="porquetransformar" className="why-section">
+      <div className="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:px-8">
+        <div className="grid items-start gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
+          <div data-reveal="up">
+            <p className="eyebrow">{t.eyebrow}</p>
+            <h2 className="section-title mt-4">{t.title}</h2>
+            <p className="section-lead mt-6">{t.text}</p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-3" data-reveal="slide-left">
+            {t.features.map(([title, description], index) => (
+              <article key={title} className="why-feature">
+                <span className="why-feature__number">0{index + 1}</span>
+                <h3 className="mt-8 text-lg font-semibold text-slate-950">{title}</h3>
+                <p className="mt-3 text-sm leading-6 text-slate-500">{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div className="opportunity-board mt-20 overflow-hidden rounded-[2rem]" data-reveal="up">
+          <div className="grid lg:grid-cols-[0.78fr_1.22fr]">
+            <div className="bg-[#111c36] p-8 sm:p-10 lg:p-12">
+              <p className="eyebrow eyebrow--light">{t.visualEyebrow}</p>
+              <h3 className="mt-4 text-3xl font-semibold tracking-tight text-white">{t.visualTitle}</h3>
+              <p className="mt-4 max-w-sm text-sm leading-6 text-slate-400">{t.visualText}</p>
+              <div className="mt-10 flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-slate-500"><span className="h-2 w-2 rounded-full bg-emerald-400" /> sistema conectado</div>
             </div>
-            <Image
-              alt="SpeedCurve screenshot"
-              src={screen}
-              className="hidden sm:block max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[48rem] md:-ml-4 lg:-ml-0"
-              data-reveal="slide-left"
-              loading="lazy"
-            />
+            <div className="opportunity-board__body p-6 sm:p-10">
+              <div className="mb-6 flex items-center justify-between"><span className="text-sm font-semibold text-slate-900">Speedup / diagnóstico</span><span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">3 señales activas</span></div>
+              <div className="space-y-3">
+                {t.signals.map(([number, title, description, tone]) => <div key={number} className={`signal-row signal-row--${tone}`}><span className="signal-row__number">{number}</span><div className="min-w-0 flex-1"><strong>{title}</strong><p>{description}</p></div><span className="signal-row__arrow">↗</span></div>)}
+              </div>
+              <div className="mt-7 flex items-center gap-3 rounded-2xl border border-dashed border-slate-300 p-4 text-sm text-slate-500"><span className="text-lg text-amber-500">✦</span><span>La oportunidad aparece cuando las piezas empiezan a hablarse.</span></div>
+            </div>
           </div>
         </div>
       </div>
-    </>
+    </section>
   );
 }

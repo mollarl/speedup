@@ -4,23 +4,23 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import logo from '../../src/assets/img/speedupSM.png';
 
-const sectionIds = ['porqueoptimizar', 'servicios', 'soluciones', 'nosotros', 'contact'];
+const sectionIds = ['servicios', 'performance', 'porquetransformar', 'nosotros', 'contact'];
 
 const translations = {
   es: {
-    wy: 'Por qué optimizar',
-    sv: 'Servicios',
-    os: 'Otras soluciones',
-    us: 'Nosotros',
-    cu: 'Contactanos',
-    open: 'Abrir menu principal',
+    services: 'Qué hacemos',
+    automation: 'Automatización IA',
+    method: 'Cómo trabajamos',
+    about: 'Nosotros',
+    contact: 'Hablemos',
+    open: 'Abrir menú principal',
   },
   en: {
-    wy: 'Why Optimize?',
-    sv: 'Services',
-    os: 'Other Solutions',
-    us: 'About Us',
-    cu: 'Contact Us',
+    services: 'What we do',
+    automation: 'AI automation',
+    method: 'How we work',
+    about: 'About us',
+    contact: 'Let’s talk',
     open: 'Open main menu',
   },
 };
@@ -30,11 +30,11 @@ export default function Nav({ language }) {
   const t = translations[language] ?? translations.es;
 
   const navigation = [
-    { name: t.wy, href: '/#porqueoptimizar', id: 'porqueoptimizar' },
-    { name: t.sv, href: '/#servicios', id: 'servicios' },
-    { name: t.os, href: '/#soluciones', id: 'soluciones' },
-    { name: t.us, href: '/#nosotros', id: 'nosotros' },
-    { name: t.cu, href: '/#contact', id: 'contact' },
+    { name: t.services, href: '/#servicios', id: 'servicios' },
+    { name: t.automation, href: '/#servicios', id: 'servicios' },
+    { name: t.method, href: '/#porquetransformar', id: 'porquetransformar' },
+    { name: t.about, href: '/#nosotros', id: 'nosotros' },
+    { name: t.contact, href: '/#contact', id: 'contact' },
   ];
 
   useEffect(() => {
@@ -50,9 +50,7 @@ export default function Nav({ language }) {
 
       sectionIds.forEach((id) => {
         const section = document.getElementById(id);
-        if (section && section.getBoundingClientRect().top <= 112) {
-          currentId = id;
-        }
+        if (section && section.getBoundingClientRect().top <= 136) currentId = id;
       });
 
       setActiveId(currentId);
@@ -79,47 +77,48 @@ export default function Nav({ language }) {
   };
 
   const linkClasses = (id, mobile = false) => {
-    const size = mobile ? 'block px-3 py-2 text-base' : 'px-3 py-2 text-sm';
+    const size = mobile ? 'block px-3 py-2.5 text-base' : 'px-3 py-2 text-sm';
     const state = activeId === id
-      ? 'bg-amber-400 text-gray-900 shadow-sm'
-      : 'text-gray-300 hover:bg-gray-700 hover:text-white';
+      ? 'bg-amber-400 text-slate-950 shadow-sm'
+      : 'text-slate-300 hover:bg-white/10 hover:text-white';
 
-    return `${size} rounded-md font-medium transition-colors ${state}`;
+    return `${size} rounded-full font-medium transition-colors ${state}`;
   };
 
   return (
-    <nav className="bg-gray-800 fixed w-full z-30">
-      <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
-        <div className="relative flex h-16 items-center justify-between">
-          <a href="/" className="flex items-center">
-            <Image alt="SpeedUp your web" src={logo} className="h-8 w-auto" priority />
+    <nav className="site-nav fixed inset-x-0 top-0 z-50">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-[4.5rem] items-center justify-between">
+          <a href="/" className="flex items-center gap-3" aria-label="Speedup, inicio">
+            <Image alt="Speedup" src={logo} className="h-9 w-auto" priority />
+            <span className="hidden border-l border-white/15 pl-3 text-xs font-medium tracking-[0.18em] text-slate-400 sm:block">
+              DIGITAL COPILOT
+            </span>
           </a>
 
-          <div className="hidden sm:block">
-            <div className="flex space-x-4">
-              {navigation.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  className={linkClasses(item.id)}
-                  aria-current={activeId === item.id ? 'location' : undefined}
-                  onClick={(event) => handleNavigation(event, item.id)}
-                >
-                  {item.name}
-                </a>
-              ))}
-            </div>
+          <div className="hidden items-center gap-1 sm:flex">
+            {navigation.map((item, index) => (
+              <a
+                key={`${item.name}-${index}`}
+                href={item.href}
+                className={linkClasses(item.id)}
+                aria-current={activeId === item.id ? 'location' : undefined}
+                onClick={(event) => handleNavigation(event, item.id)}
+              >
+                {item.name}
+              </a>
+            ))}
           </div>
 
-          <details className="sm:hidden relative">
-            <summary className="list-none cursor-pointer rounded-md p-2 text-gray-300 hover:bg-gray-700 hover:text-white">
+          <details className="relative sm:hidden">
+            <summary className="list-none cursor-pointer rounded-full border border-white/15 bg-white/5 p-2.5 text-slate-200 hover:bg-white/10">
               <span className="sr-only">{t.open}</span>
-              <span aria-hidden="true">☰</span>
+              <span aria-hidden="true" className="text-lg leading-none">☰</span>
             </summary>
-            <div className="absolute right-0 mt-2 w-56 rounded-md bg-gray-800 p-2 shadow-lg">
-              {navigation.map((item) => (
+            <div className="absolute right-0 mt-3 w-60 rounded-2xl border border-white/10 bg-slate-900/95 p-2 shadow-2xl backdrop-blur-xl">
+              {navigation.map((item, index) => (
                 <a
-                  key={item.name}
+                  key={`${item.name}-${index}`}
                   href={item.href}
                   className={linkClasses(item.id, true)}
                   aria-current={activeId === item.id ? 'location' : undefined}

@@ -1,210 +1,170 @@
-import { IconShield, IconMeasure, IconResearch, IconDevelop, IconBugThin, IconUxThin, IconDevThin } from '../../src/components/Icons';
 import ServiceContactButton from './client/ServiceContactButton';
 
 const translations = {
   es: {
-    title: '¿Qué es lo que hacemos?',
-    subtitle: 'Optimizamos web performance enfocados en Core Web Vitals',
-    text: 'Hay cientos de estrategias y factores al momento de optimizar, <strong>nos centramos y proprizamos en aquellas mejoras que sabemos que van mejorar tu negocio.</strong>',
-    btn: 'Consultar por este servicio',
-    title2: '¿Qué es lo que hacemos?',
-    subtitle2: 'Solucines orientadas a mejorar la experiencia del usuario',
-    text2: 'Garantizar una buena experiencia que de confianza e invite a los usuarios a regresar requiere una solución integral, por eso <strong className="text-black font-semibold">también podemos ayudarte identificar y resolver todas fugas</strong>.',
-    msj: 'Hola, quisiera consultar sobre los servicios de optimización de performance.',
-    steps: {
-      step: {
-        name: 'Medición',
-        description: 'Con varias herramientas de monitoreo de usuarios reales (RUM) y medicón sintética obtenemos una visión integral del rendimiento de tu sitio, señales de frustración de usuarios y las áreas a mejorar.',
-      },
-      step2: {
-        name: 'Diagnóstico',
-        description: 'Realizamos un análisis de todos los iconvenientes de rendimiento, identificamos oportunidades y desarrollamos una estrategia de optimización.',
-      },
-      step3: {
-        name: 'Optimización',
-        description: 'Creamos una guia detallada y asesoramos a tu equipo de desarrollo para implementar todas las mejoras necesarias, o si así lo requiere, también podemos ofrecerte el servicio de desarrollo.',
-      },
-      step4: {
-        name: 'Prevención',
-        description: 'Te ayudamos a implementar sistemas de monitoreo permanente con Google Analytics u otras herramientas dedicadas.',
-      },
-    },
-    solutions: {
-      solution: {
-        name: 'UX Research',
-        description: 'SImplementamos mapas de calor, grabaciones de sesiones de usuario, A/B testings y encuestas para identificar oportunidades de mejora.',
-        msj: 'Hola, quisiera consultar sobre el servicio de UX research.',
-      },
-      solution2: {
-        name: 'Desarrollo Web',
-        description: 'Podemos ayudarte a mejorar su sitio, a desarrollar uno nuevo o crear nuevos componentes para mejorar tu servicio.',
-        msj: 'Hola, quisiera consultar sobre el servicio de desarrollo web.',
-      },
-      solution3: {
-        name: 'Quality Assurance',
-        description: 'Te ayudamos a identificar fallas en tu sitio que pueden estar afectando al tráfico, a la experiencia o incluso a las conversiones.',
-        msj: 'Hola, quisiera consultar sobre el servicio de quality assurance.',
-      },
-    },
+    eyebrow: 'SOLUCIONES PARA HACER AVANZAR TU OPERACIÓN',
+    title: 'Una compañía. Un solo copiloto digital.',
+    intro: 'Diseñamos y construimos el sistema que tu negocio necesita: desde una web que convierte hasta procesos que se ejecutan solos.',
+    featuredEyebrow: 'SERVICIO DESTACADO',
+    featuredTitle: 'Automatización de procesos con IA',
+    featuredText: 'Convertimos tareas repetitivas en flujos inteligentes que entienden el contexto, se conectan con tus herramientas y dejan a tu equipo enfocarse en lo importante.',
+    featuredItems: ['Agentes de respuesta rápida', 'Stock y operaciones sincronizadas', 'Procesos técnicos con trazabilidad'],
+    featuredCta: 'Diseñar mi automatización',
+    featuredMessage: 'Hola, quiero consultar por el servicio de automatización de procesos con IA.',
+    from: 'De la entrada a la acción',
+    input: 'Entrada',
+    intelligence: 'Inteligencia',
+    output: 'Resultado',
+    inputText: 'Formulario, mail o WhatsApp',
+    intelligenceText: 'Clasifica, decide y conecta',
+    outputText: 'Respuesta, stock o tarea',
+    servicesTitle: 'El stack que acompaña tu crecimiento',
+    servicesIntro: 'Podemos entrar por el desafío que hoy más te duele y conectar el resto de las piezas cuando haga falta.',
+    cta: 'Consultar este servicio',
+    cards: [
+      { name: 'Desarrollo web', eyebrow: 'Presencia digital', description: 'Sitios, landing pages y productos web claros, escalables y preparados para convertir.', message: 'Hola, quiero consultar por el servicio de desarrollo web.', type: 'code' },
+      { name: 'Performance', eyebrow: 'Velocidad + experiencia', description: 'Medimos, diagnosticamos y optimizamos Core Web Vitals para que tu producto se sienta rápido y confiable.', message: 'Hola, quiero consultar por el servicio de optimización de performance.', type: 'pulse' },
+      { name: 'Quality assurance', eyebrow: 'Calidad continua', description: 'Encontramos fallas antes de que lleguen a tus clientes y armamos una base de calidad para crecer con confianza.', message: 'Hola, quiero consultar por el servicio de quality assurance.', type: 'shield' },
+      { name: 'SEO + GEO', eyebrow: 'Visibilidad', description: 'Contenido, estructura y señales para que tu marca sea encontrada en buscadores y respuestas generativas.', message: 'Hola, quiero consultar por el servicio de SEO y GEO.', type: 'search' },
+      { name: 'UX + Research', eyebrow: 'Decisiones con evidencia', description: 'Observamos cómo usan tu producto para priorizar mejoras que tengan sentido para las personas y el negocio.', message: 'Hola, quiero consultar por el servicio de UX Research.', type: 'research' },
+      { name: 'Operaciones inteligentes', eyebrow: 'Orden que escala', description: 'Conectamos stock, alertas, procesos técnicos y equipos para reducir fricción en el día a día.', message: 'Hola, quiero consultar por el servicio de operaciones inteligentes.', type: 'boxes' },
+    ],
+    methodEyebrow: 'CÓMO LO HACEMOS',
+    methodTitle: 'Pensamos primero. Automatizamos después.',
+    methodText: 'Cada solución nace de entender el proceso completo: qué entra, qué decisiones ocurren y qué resultado necesita el negocio.',
+    steps: [
+      ['01', 'Entender', 'Mapeamos tu proceso y detectamos dónde se pierde tiempo, información o foco.'],
+      ['02', 'Diseñar', 'Elegimos la combinación justa de producto, automatización e inteligencia.'],
+      ['03', 'Construir', 'Implementamos por etapas, con integraciones claras y feedback real de tu equipo.'],
+      ['04', 'Mejorar', 'Medimos, aprendemos y dejamos el sistema listo para el próximo nivel.'],
+    ],
   },
   en: {
-    title: 'What We Do',
-    subtitle: 'We Optimize Web Performance with a Focus on Core Web Vitals',
-    text: 'There are hundreds of strategies and factors when optimizing. <strong>We focus and prioritize improvements that we know will enhance your business.</strong>',
-    btn: 'Ask for this service',
-    title2: 'What do we do?',
-    subtitle2: 'Solutions aimed at improving user experience',
-    text2: 'Ensuring a good experience that builds trust and invites users to return requires a comprehensive solution. That’s why <strong className="text-black font-semibold">we can also help you identify and fix all leaks</strong>.',
-    msj: 'Hello, I would like to inquire about the web performance optimization service.',
-    steps: {
-      step: {
-        name: 'Measurement',
-        description: 'With various real-user monitoring (RUM) tools and synthetic measurement, we gain a comprehensive view of your site’s performance, user frustration signals, and areas for improvement.',
-      },
-      step2: {
-        name: 'Diagnosis',
-        description: 'We analyze all performance issues, identify opportunities, and develop an optimization strategy.',
-      },
-      step3: {
-        name: 'Optimization',
-        description: 'We create a detailed guide and advise your development team on implementing all necessary improvements, or if needed, we can also offer development services.',
-      },
-      step4: {
-        name: 'Prevention',
-        description: 'We help you set up permanent monitoring systems with Google Analytics or other dedicated tools.',
-      },
-    },
-    solutions: {
-      solution: {
-        name: 'UX Research',
-        description: 'We implement heat maps, user session recordings, A/B testing, and surveys to identify improvement opportunities.',
-        msj: 'Hello, I would like to inquire about the UX research service.',
-      },
-      solution2: {
-        name: 'Web Development',
-        description: 'We can help you improve your website, develop a new one, or create new components to enhance your service.',
-        msj: 'Hello, I would like to inquire about the web development service.',
-      },
-      solution3: {
-        name: 'Quality Assurance',
-        description: 'We help you identify issues on your site that may be affecting traffic, user experience, or even conversions.',
-        msj: 'Hello, I would like to inquire about the quality assurance service.',
-      },
-    },
+    eyebrow: 'SOLUTIONS TO MOVE YOUR OPERATION FORWARD',
+    title: 'One company. One digital copilot.',
+    intro: 'We design and build the system your business needs: from a website that converts to processes that run on their own.',
+    featuredEyebrow: 'FEATURED SERVICE',
+    featuredTitle: 'AI process automation',
+    featuredText: 'We turn repetitive tasks into intelligent flows that understand context, connect to your tools and let your team focus on what matters.',
+    featuredItems: ['Fast-response agents', 'Synchronized stock and operations', 'Traceable technical processes'],
+    featuredCta: 'Design my automation',
+    featuredMessage: 'Hello, I would like to inquire about AI process automation.',
+    from: 'From input to action',
+    input: 'Input',
+    intelligence: 'Intelligence',
+    output: 'Outcome',
+    inputText: 'Form, email or WhatsApp',
+    intelligenceText: 'Classifies, decides and connects',
+    outputText: 'Reply, stock or task',
+    servicesTitle: 'The stack behind your growth',
+    servicesIntro: 'We can start with the challenge that hurts most today and connect the rest when the time is right.',
+    cta: 'Ask about this service',
+    cards: [
+      { name: 'Web development', eyebrow: 'Digital presence', description: 'Websites, landing pages and products that are clear, scalable and ready to convert.', message: 'Hello, I would like to inquire about web development.', type: 'code' },
+      { name: 'Performance', eyebrow: 'Speed + experience', description: 'We measure, diagnose and optimize Core Web Vitals so your product feels fast and reliable.', message: 'Hello, I would like to inquire about performance optimization.', type: 'pulse' },
+      { name: 'Quality assurance', eyebrow: 'Continuous quality', description: 'We find issues before they reach customers and build a quality foundation for confident growth.', message: 'Hello, I would like to inquire about quality assurance.', type: 'shield' },
+      { name: 'SEO + GEO', eyebrow: 'Visibility', description: 'Content, structure and signals to help your brand appear in search and generative answers.', message: 'Hello, I would like to inquire about SEO and GEO.', type: 'search' },
+      { name: 'UX + Research', eyebrow: 'Evidence-led decisions', description: 'We observe how people use your product so you can prioritize improvements for users and business.', message: 'Hello, I would like to inquire about UX Research.', type: 'research' },
+      { name: 'Smart operations', eyebrow: 'Order that scales', description: 'We connect stock, alerts, technical processes and teams to reduce daily friction.', message: 'Hello, I would like to inquire about smart operations.', type: 'boxes' },
+    ],
+    methodEyebrow: 'HOW WE WORK',
+    methodTitle: 'Think first. Automate second.',
+    methodText: 'Every solution starts by understanding the whole process: what comes in, what decisions happen and what outcome the business needs.',
+    steps: [
+      ['01', 'Understand', 'We map your process and find where time, information or focus is lost.'],
+      ['02', 'Design', 'We choose the right combination of product, automation and intelligence.'],
+      ['03', 'Build', 'We implement in stages with clear integrations and real team feedback.'],
+      ['04', 'Improve', 'We measure, learn and leave the system ready for the next level.'],
+    ],
   },
 };
+
+function ServiceIcon({ type }) {
+  const paths = {
+    code: <><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" /></>,
+    pulse: <><path d="M3 12h4l2-6 4 12 2-6h6" /><path d="M4 20h16" /></>,
+    shield: <><path d="M12 3 20 6v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-3Z" /><path d="m8.5 12 2.2 2.2 4.8-5" /></>,
+    search: <><circle cx="10.8" cy="10.8" r="6.4" /><path d="m16 16 5 5M8 10.8h5.6M10.8 8v5.6" /></>,
+    research: <><rect x="3" y="4" width="18" height="15" rx="2" /><path d="M7 8h10M7 12h5M7 16h3" /></>,
+    boxes: <><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" /><path d="M4 7.5 12 12l8-4.5M12 12v9" /></>,
+  };
+
+  return <svg className="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[type]}</svg>;
+}
+
+function AutomationVisual({ t }) {
+  return (
+    <div className="automation-visual" aria-label="Ejemplo de flujo automatizado">
+      <div className="automation-visual__bar"><span /><span /><span /><p>{t.from}</p><b>● conectado</b></div>
+      <div className="automation-flow">
+        <div className="automation-step"><span className="automation-step__index">01</span><strong>{t.input}</strong><small>{t.inputText}</small></div>
+        <div className="automation-arrow">→</div>
+        <div className="automation-step automation-step--accent"><span className="automation-step__index">02</span><strong>{t.intelligence}</strong><small>{t.intelligenceText}</small></div>
+        <div className="automation-arrow">→</div>
+        <div className="automation-step"><span className="automation-step__index">03</span><strong>{t.output}</strong><small>{t.outputText}</small></div>
+      </div>
+      <div className="automation-visual__note"><span>✦</span> Un flujo pensado para tu operación, no una receta genérica.</div>
+    </div>
+  );
+}
 
 export default function Servicios({ language }) {
   const t = translations[language] ?? translations.es;
 
-  const steps = [
-    {
-      name: t.steps.step.name,
-      description: t.steps.step.description,
-      icon: IconMeasure,
-    },
-    {
-      name: t.steps.step2.name,
-      description: t.steps.step2.description,
-      icon: IconResearch,
-    },
-    {
-      name: t.steps.step3.name,
-      description: t.steps.step3.description,
-      icon: IconDevelop,
-    },
-    {
-      name: t.steps.step4.name,
-      description: t.steps.step4.description,
-      icon: IconShield,
-    },
-  ];
-
-  const solutions = [
-    {
-      name: t.solutions.solution.name,
-      description: t.solutions.solution.description,
-      msj: t.solutions.solution.msj,
-      icon: IconUxThin,
-    },
-    {
-      name: t.solutions.solution2.name,
-      description: t.solutions.solution2.description,
-      msj: t.solutions.solution2.msj,
-      icon: IconDevThin,
-    },
-    {
-      name: t.solutions.solution3.name,
-      description: t.solutions.solution3.description,
-      msj: t.solutions.solution3.msj,
-      icon: IconBugThin,
-    },
-  ];
-
   return (
     <>
-      <a id="servicios" />
-      <div className="py-8 sm:py-16 bg-gray-100">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mx-auto max-w-3xl lg:text-center" data-reveal="up">
-            <h2 className="text-base font-semibold leading-7 text-amber-400">{t.subtitle}</h2>
-            <p className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">{t.title}</p>
-            <p className="mt-6 text-lg leading-8 text-gray-600" dangerouslySetInnerHTML={{ __html: t.text }} />
+      <section id="servicios" className="services-section">
+        <div className="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:px-8">
+          <div className="max-w-3xl" data-reveal="up">
+            <p className="eyebrow">{t.eyebrow}</p>
+            <h2 className="section-title mt-4">{t.title}</h2>
+            <p className="section-lead mt-5">{t.intro}</p>
           </div>
-          <div className="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-4xl">
-            <dl className="grid max-w-xl grid-cols-1 gap-x-8 gap-y-10 lg:max-w-none lg:grid-cols-2 lg:gap-y-16">
-              {steps.map((step, index) => (
-                <div key={step.name} className="relative pl-16" data-reveal="up" data-reveal-delay={index + 1}>
-                  <dt className="text-xl font-semibold leading-7 text-gray-900">
-                    <div className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-lg bg-amber-400">
-                      <step.icon aria-hidden="true" />
-                    </div>
-                    {step.name}
-                  </dt>
-                  <dd className="mt-2 text-base leading-7 text-gray-600">{step.description}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-6 flex justify-center">
-              <ServiceContactButton
-                className="text-sm uppercase rounded-md py-3 w-2/4 border-0 bg-amber-400 hover:bg-amber-400/80 px-4 text-gray-800"
-                label={t.btn}
-                message={t.msj}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="py-8 sm:py-16">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <a id="soluciones" />
-          <div className="bg-white py-8 sm:py-16">
-            <div className="mx-auto max-w-7xl px-6 lg:px-8">
-              <div className="mx-auto max-w-3xl lg:text-center" data-reveal="up">
-                <h2 className="text-base font-semibold leading-7 text-amber-400">{t.subtitle2}</h2>
-                <p className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">{t.title}</p>
-                <p className="mt-6 mb-16 sm:mb-20 text-lg leading-8 text-gray-600" dangerouslySetInnerHTML={{ __html: t.text2 }} />
+
+          <article className="automation-feature mt-14 overflow-hidden rounded-[2rem]" data-reveal="up">
+            <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
+              <div className="p-7 sm:p-10 lg:p-12">
+                <p className="eyebrow eyebrow--light">{t.featuredEyebrow}</p>
+                <h3 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">{t.featuredTitle}</h3>
+                <p className="mt-5 text-base leading-7 text-slate-300">{t.featuredText}</p>
+                <ul className="mt-7 space-y-3 text-sm text-slate-200">
+                  {t.featuredItems.map((item) => <li key={item} className="flex items-start gap-3"><span className="mt-1 text-amber-400">✦</span><span>{item}</span></li>)}
+                </ul>
+                <ServiceContactButton className="btn-primary mt-9" label={t.featuredCta} message={t.featuredMessage} />
               </div>
-              <ul className="sm:grid sm:grid-cols-3 sm:gap-8">
-                {solutions.map((solution, index) => (
-                  <li key={solution.name} data-reveal="up" data-reveal-delay={index + 1}>
-                    <div className="flex justify-center __bigIconModifier my-8">
-                      <solution.icon aria-hidden="true" />
-                    </div>
-                    <p className="text-xl font-semibold leading-7 text-gray-900">{solution.name}</p>
-                    <p className="my-6 text-base font-normal leading-7 text-gray-600">{solution.description}</p>
-                    <ServiceContactButton
-                      className="text-sm uppercase rounded-md py-3 border-0 bg-amber-400 hover:bg-amber-400/80 px-4 text-gray-800"
-                      label={t.btn}
-                      message={solution.msj}
-                    />
-                  </li>
-                ))}
-              </ul>
+              <div className="flex items-center border-t border-white/10 bg-[#111c36] p-6 sm:p-10 lg:border-l lg:border-t-0">
+                <AutomationVisual t={t} />
+              </div>
+            </div>
+          </article>
+
+          <div className="mt-24 flex flex-col justify-between gap-6 sm:flex-row sm:items-end" data-reveal="up">
+            <div className="max-w-2xl"><p className="eyebrow">STACK DE SERVICIOS</p><h3 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">{t.servicesTitle}</h3></div>
+            <p className="max-w-md text-sm leading-6 text-slate-500 sm:text-right">{t.servicesIntro}</p>
+          </div>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {t.cards.map((card, index) => (
+              <article className="service-card" data-reveal="up" data-reveal-delay={(index % 4) + 1} key={card.name}>
+                <div className="flex items-start justify-between gap-4"><div className="service-icon-wrap"><ServiceIcon type={card.type} /></div><span className="service-card__index">0{index + 1}</span></div>
+                <p className="mt-7 text-xs font-semibold uppercase tracking-[0.16em] text-amber-600">{card.eyebrow}</p>
+                <h4 className="mt-2 text-xl font-semibold tracking-tight text-slate-950">{card.name}</h4>
+                <p className="mt-3 min-h-[5.5rem] text-sm leading-6 text-slate-500">{card.description}</p>
+                <ServiceContactButton className="service-card__cta" label={t.cta} message={card.message} />
+              </article>
+            ))}
+          </div>
+
+          <div className="process-section mt-28 rounded-[2rem] p-7 sm:p-10 lg:p-12" data-reveal="up">
+            <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+              <div><p className="eyebrow">{t.methodEyebrow}</p><h3 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">{t.methodTitle}</h3><p className="mt-5 text-base leading-7 text-slate-500">{t.methodText}</p></div>
+              <ol className="grid gap-3 sm:grid-cols-2">
+                {t.steps.map(([number, name, description]) => <li key={number} className="process-step"><span className="process-step__number">{number}</span><div><h4 className="font-semibold text-slate-950">{name}</h4><p className="mt-1 text-sm leading-6 text-slate-500">{description}</p></div></li>)}
+              </ol>
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </>
   );
 }
