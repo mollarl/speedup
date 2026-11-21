@@ -343,14 +343,14 @@ export default function Header() {
         <div aria-hidden="true" className="hero-orb hero-orb--one" />
         <div aria-hidden="true" className="hero-orb hero-orb--two" />
 
-    <div className="relative mx-auto max-w-7xl px-6 pb-16 pt-20 sm:pb-24 sm:pt-20 lg:px-8 lg:pt-24">
-          <div className="grid items-center gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
-            <div className="max-w-3xl" data-reveal="up">
+        <div className="relative mx-auto w-full max-w-7xl px-6 pb-16 pt-20 sm:pb-24 sm:pt-20 lg:px-8 lg:pt-24">
+          <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] items-center gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
+            <div className="max-w-3xl min-w-0" data-reveal="up">
               <div className="hero-kicker">
                 <span className="hero-kicker__dot" />
-                {currentTranslations.eyebrow}
+                <span className="hero-kicker__label">{currentTranslations.eyebrow}</span>
               </div>
-              <h1 className="mt-7 text-5xl font-semibold tracking-[-0.055em] text-white sm:text-7xl lg:mt-4">
+              <h1 className="mt-7 break-words text-5xl font-semibold tracking-[-0.055em] text-white sm:text-7xl lg:mt-4">
                 {currentTranslations.title}{" "}
                 <span className="hero-title-accent">
                   {currentTranslations.title2}
@@ -377,7 +377,7 @@ export default function Header() {
               </div>
             </div>
 
-            <div className="hero-visual" data-reveal="slide-left">
+            <div className="hero-visual min-w-0" data-reveal="slide-left">
               <div className="flow-canvas">
                 <svg
                   className="flow-lines"
@@ -414,7 +414,9 @@ export default function Header() {
               </div>
               <div className="hero-visual__footer">
                 <span className="hero-status-dot" />
-                {currentTranslations.flowFooter}
+                <span className="hero-visual__footer-copy">
+                  {currentTranslations.flowFooter}
+                </span>
                 <span className="hero-visual__arrow">↗</span>
               </div>
             </div>
