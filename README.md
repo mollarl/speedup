@@ -33,12 +33,14 @@ Variables publicas:
 
 ## Arquitectura
 
-- `app/page.jsx`: composicion de la pagina
-- `app/components/Nav.jsx`: Server Component
+- `app/(es)/` y `app/en/`: rutas públicas por idioma
+- `app/components/HomePage.jsx`: composición de la portada
+- `app/components/Nav.jsx`: navegación y selector de idioma
 - `app/components/PorQue.jsx`: Server Component
 - `app/components/Servicios.jsx`: Server Component
 - `app/components/client/Header.jsx`: Client Component
 - `app/components/client/Contact.jsx`: Client Component
 - `app/api/pagespeed/route.js`: proxy server para PSI
 - `app/api/contact/route.js`: envio de contacto via Brevo
-- `middleware.js`: setea cookie `userLanguage` si no existe
+- `app/sitemap.js` y `app/robots.js`: rutas de rastreo de Next.js
+- `public/llms.txt`: índice de servicios y recursos para modelos de lenguaje

@@ -46,7 +46,7 @@ export async function POST(request) {
   const params = new URLSearchParams({
     url: normalizedUrl,
     strategy,
-    locale: 'es',
+    locale: body.language === 'en' ? 'en' : 'es',
     key: apiKey,
   });
 

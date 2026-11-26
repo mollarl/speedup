@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
+import { useEffect, useRef, useState } from "react";
 import { IconIdea } from "../../../src/components/Icons";
+import { pagePaths } from "../../lib/site";
 import { useInteractive } from "./interactive-context";
 
 const translations = {
   es: {
     eyebrow: "COPILOTO DIGITAL PARA TU EMPRESA",
-    title: "Dale impulso a tu negocio.",
+    title: "Desarrollo web y automatización con IA.",
     title2: "La tecnología puede hacer mucho más.",
     text: "Speedup conecta estrategia, desarrollo y automatización para que tu empresa avance con menos fricción y más foco en lo que importa.",
     primary: "Explorar automatización",
@@ -22,12 +24,16 @@ const translations = {
     flowOutput: "Acción ejecutada",
     flowOutputMeta: "stock · CRM · equipo",
     flowFooter: "Procesos que siguen avanzando, incluso cuando vos no estás.",
+    flowActions: ["clasifica", "resuelve"],
+    highlights: ["Estrategia + ejecución", "Soluciones que se integran", "Cerca de tu equipo"],
     checkTitle: "¿Tu web está acompañando el crecimiento?",
     checkText:
-      "Medí el rendimiento de tu sitio y detectá oportunidades concretas para mejorar la experiencia.",
+      "Analizá una URL pública con PageSpeed Insights y revisá las oportunidades de mejora que detecta Lighthouse.",
+    guide: "Qué son las Core Web Vitals",
     question: "Pegá la URL de tu sitio",
     placeholder: "https://www.tuempresa.com",
     btn: "Analizar",
+    error: "No pudimos completar el análisis. Revisá la URL y volvé a intentarlo.",
     dyn: {
       mail_msg: "Hola, realicé una prueba de rendimiento sobre",
       mail_msg2: "con estos resultados",
@@ -46,17 +52,22 @@ const translations = {
       btn_opti: "Quiero optimizarla",
     },
     modal: {
+      label: "Auditoría de rendimiento",
+      close: "Cerrar auditoría",
+      ready: "El diagnóstico está listo.",
       subtitle: "Prueba realizada sobre el sitio:",
       title: "Tu web demora en cargar unos",
       section_title: "Puntaje general",
       section_title2: "Así fue cargándose tu sitio",
       section_title3: "Oportunidades encontradas",
+      noOpportunities: "No encontramos oportunidades críticas en esta lectura.",
+      screenshot: "Captura de la carga del sitio",
     },
     loader: {
       text: "Estamos analizando tu sitio",
       text2: "Mientras esperamos, una idea para llevarte:",
       text3:
-        "Podés seguir navegando. Cuando termine la auditoría te mostramos el resultado.",
+        "Podés cerrar esta ventana y seguir navegando mientras termina el análisis.",
     },
     facts: [
       {
@@ -75,7 +86,7 @@ const translations = {
   },
   en: {
     eyebrow: "YOUR DIGITAL COPILOT",
-    title: "Give your business momentum.",
+    title: "Web development and AI automation.",
     title2: "Technology can do much more.",
     text: "Speedup connects strategy, development and automation so your company can move with less friction and more focus on what matters.",
     primary: "Explore automation",
@@ -90,12 +101,16 @@ const translations = {
     flowOutput: "Action executed",
     flowOutputMeta: "stock · CRM · team",
     flowFooter: "Processes that keep moving, even when you are away.",
+    flowActions: ["classifies", "resolves"],
+    highlights: ["Strategy + execution", "Solutions that integrate", "Close to your team"],
     checkTitle: "Is your website keeping up with growth?",
     checkText:
-      "Measure your site performance and find concrete opportunities to improve the experience.",
+      "Analyze a public URL with PageSpeed Insights and see what Lighthouse identifies as opportunities to improve.",
+    guide: "What are Core Web Vitals?",
     question: "Paste your website URL",
     placeholder: "https://www.yourcompany.com",
     btn: "Analyze",
+    error: "We couldn’t complete the analysis. Check the URL and try again.",
     dyn: {
       mail_msg: "Hello, I ran a performance test on",
       mail_msg2: "with these results",
@@ -113,17 +128,22 @@ const translations = {
       btn_opti: "I want to optimize it",
     },
     modal: {
+      label: "Performance audit",
+      close: "Close audit",
+      ready: "Your results are ready.",
       subtitle: "Test performed on the site:",
       title: "Your website takes about",
       section_title: "Overall score",
       section_title2: "Here is how your site loaded",
       section_title3: "Opportunities found",
+      noOpportunities: "This analysis found no critical opportunities for improvement.",
+      screenshot: "Screenshot of the site loading",
     },
     loader: {
       text: "We are analyzing your site",
       text2: "While we wait, here is an idea to take with you:",
       text3:
-        "You can keep browsing. We will show you the result when the audit is complete.",
+        "You can close this window and keep browsing while the analysis runs.",
     },
     facts: [
       {
@@ -189,6 +209,9 @@ export default function Header() {
   const [loaderText, setLoaderText] = useState();
   const [modal, setModal] = useState(false);
   const [loading, setLoading] = useState(false);
+  const urlInput = useRef(null);
+  const detailsButton = useRef(null);
+  const goToContact = useRef(false);
   const { setDefaultMessage, language } = useInteractive();
   const currentTranslations = translations[language] ?? translations.es;
 
@@ -207,6 +230,7 @@ export default function Header() {
     setDiagnostics(null);
     setLoaderText(undefined);
     setError(null);
+    requestAnimationFrame(() => urlInput.current?.focus());
   };
 
   const handleOptim = () => {
@@ -220,9 +244,8 @@ export default function Header() {
         ${currentTranslations.dyn.mail_msg3}`;
 
     setDefaultMessage(message);
+    goToContact.current = true;
     setModal(false);
-    window.history.replaceState(null, "", "/#contact");
-    document.getElementById("contact")?.scrollIntoView();
   };
 
   const fetchData = async (url) => {
@@ -235,16 +258,16 @@ export default function Header() {
       const response = await fetch("/api/pagespeed", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url }),
+        body: JSON.stringify({ url, language }),
       });
 
       if (!response.ok) throw new Error("Unable to run PageSpeed analysis");
 
       const json = await response.json();
-      setLighthouseResult(json.lighthouseResult ?? null);
-      setModal(true);
-    } catch (fetchError) {
-      setError(fetchError.message || "Request failed");
+      if (!json.lighthouseResult) throw new Error("Missing Lighthouse result");
+      setLighthouseResult(json.lighthouseResult);
+    } catch {
+      setError(true);
     } finally {
       setLoading(false);
     }
@@ -294,9 +317,20 @@ export default function Header() {
   }, [lighthouseResult]);
 
   useEffect(() => {
+    if (modal || !goToContact.current) return undefined;
+    goToContact.current = false;
+
+    const frame = requestAnimationFrame(() => {
+      window.location.hash = "contact";
+      document.getElementById("contact")?.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [modal]);
+
+  useEffect(() => {
     let intervalId;
 
-    if (modal && !metrics) {
+    if (modal && loading) {
       if (!loaderText) setLoaderText(currentTranslations.facts[0].fact);
       intervalId = setInterval(() => {
         const number = Math.floor(
@@ -309,14 +343,15 @@ export default function Header() {
     return () => {
       if (intervalId) clearInterval(intervalId);
     };
-  }, [modal, metrics, loaderText, currentTranslations]);
+  }, [modal, loading, loaderText, currentTranslations]);
 
-  useEffect(() => {
-    document.body.style.overflow = modal ? "hidden" : "auto";
-    return () => {
-      document.body.style.overflow = "auto";
-    };
-  }, [modal]);
+  const closeAudit = () => {
+    setModal(false);
+    requestAnimationFrame(() => {
+      const trigger = detailsButton.current ?? urlInput.current;
+      (trigger?.disabled ? document.getElementById("performance") : trigger)?.focus();
+    });
+  };
 
   const statusLCP = (value) =>
     value > 4 ? "slow" : value > 2.5 ? "avg" : "fast";
@@ -360,7 +395,7 @@ export default function Header() {
                 {currentTranslations.text}
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row lg:mt-6">
-                <a href="#servicios" className="btn-primary justify-center">
+                <a href="#automatizacion" className="btn-primary justify-center">
                   {currentTranslations.primary}
                 </a>
                 <a href="#performance" className="btn-ghost justify-center">
@@ -409,38 +444,40 @@ export default function Header() {
                     <small>{currentTranslations.flowOutputMeta}</small>
                   </div>
                 </div>
-                <div className="flow-pill flow-pill--one">clasifica</div>
-                <div className="flow-pill flow-pill--two">resuelve</div>
+                <div className="flow-pill flow-pill--one">{currentTranslations.flowActions[0]}</div>
+                <div className="flow-pill flow-pill--two">{currentTranslations.flowActions[1]}</div>
               </div>
               <div className="hero-visual__footer">
                 <span className="hero-status-dot" />
                 <span className="hero-visual__footer-copy">
                   {currentTranslations.flowFooter}
                 </span>
-                <span className="hero-visual__arrow">↗</span>
+                <span className="hero-visual__arrow" aria-hidden="true">↗</span>
               </div>
             </div>
           </div>
 
           <section
             id="performance"
+            tabIndex={-1}
+            aria-labelledby="performance-title"
             className="performance-check mt-20"
             data-reveal="up"
           >
-            <div className="grid items-center gap-7 lg:grid-cols-[0.85fr_1.15fr]">
+            <div className="grid min-w-0 items-center gap-7 lg:grid-cols-[0.85fr_1.15fr]">
               <div>
-                <p className="eyebrow eyebrow--dark">PERFORMANCE LAB</p>
-                <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                <p className="eyebrow eyebrow--dark" lang="en">PERFORMANCE LAB</p>
+                <h2 id="performance-title" className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                   {currentTranslations.checkTitle}
                 </h2>
                 <p className="mt-3 max-w-xl text-sm leading-6 text-slate-400">
                   {currentTranslations.checkText}
                 </p>
+                <a href={pagePaths.vitals[language]} className="mt-3 inline-block text-sm text-amber-300 underline underline-offset-4 hover:text-amber-200">
+                  {currentTranslations.guide}
+                </a>
               </div>
-              <form className="performance-form" onSubmit={handleSubmit}>
-                <label htmlFor="url" className="sr-only">
-                  {currentTranslations.question}
-                </label>
+              <form className="performance-form min-w-0 w-full" onSubmit={handleSubmit}>
                 {metrics ? (
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-sm leading-6 text-slate-200">
@@ -458,9 +495,10 @@ export default function Header() {
                             ? currentTranslations.dyn.status_superfast
                             : currentTranslations.dyn.status_fast}
                     </p>
-                    <div className="flex shrink-0 gap-2">
+                    <div className="flex flex-wrap gap-2">
                       <button
                         className="btn-primary btn-primary--small"
+                        ref={detailsButton}
                         onClick={() => setModal(true)}
                         type="button"
                       >
@@ -469,6 +507,7 @@ export default function Header() {
                       <button
                         className="btn-ghost btn-ghost--small"
                         onClick={handleReCalc}
+                        type="button"
                       >
                         {currentTranslations.dyn.btn_calc}
                       </button>
@@ -478,8 +517,12 @@ export default function Header() {
                   <div
                     className={`performance-input ${loading ? "opacity-60" : ""}`}
                   >
+                    <label htmlFor="url" className="sr-only">
+                      {currentTranslations.question}
+                    </label>
                     <input
                       id="url"
+                      ref={urlInput}
                       name="url"
                       type="url"
                       required
@@ -491,72 +534,55 @@ export default function Header() {
                     </button>
                   </div>
                 )}
-                {error ? (
-                  <p className="mt-3 text-sm text-rose-300">{error}</p>
+                <div className="sr-only" role="status">
+                  {loading ? currentTranslations.loader.text : metrics ? currentTranslations.modal.ready : ""}
+                </div>
+                {!modal && error ? (
+                  <p role="alert" className="mt-3 text-sm text-rose-300">{currentTranslations.error}</p>
                 ) : null}
               </form>
             </div>
           </section>
 
           <div className="mt-9 flex flex-wrap gap-3 text-xs text-slate-400 sm:gap-6 sm:text-sm">
-            <span className="hero-mini-proof">
-              <span className="hero-mini-proof__mark">✦</span> Estrategia +
-              ejecución
-            </span>
-            <span className="hero-mini-proof">
-              <span className="hero-mini-proof__mark">✦</span> Soluciones que se
-              integran
-            </span>
-            <span className="hero-mini-proof">
-              <span className="hero-mini-proof__mark">✦</span> Cerca de tu
-              equipo
-            </span>
+            {currentTranslations.highlights.map((highlight) => (
+              <span key={highlight} className="hero-mini-proof">
+                <span className="hero-mini-proof__mark" aria-hidden="true">✦</span> {highlight}
+              </span>
+            ))}
           </div>
         </div>
       </header>
 
       {modal && (
-        <div
-          className="__Modal"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Resultado de auditoría"
-          onClick={(event) => {
-            if (event.target === event.currentTarget) setModal(false);
-          }}
-        >
-          <div
-            className="__ModalContent h-full overflow-hidden"
-            onClick={(event) => event.stopPropagation()}
-          >
+        <Dialog open onClose={closeAudit} className="__Modal">
+          <DialogPanel className="__ModalContent">
+            <DialogTitle className="sr-only">{currentTranslations.modal.label}</DialogTitle>
             <button
               type="button"
               className="modal-close"
-              aria-label="Cerrar"
-              onClick={() => setModal(false)}
+              aria-label={currentTranslations.modal.close}
+              onClick={closeAudit}
+              data-autofocus
             >
               &times;
             </button>
+            <p role="status" className="sr-only">
+              {loading ? currentTranslations.loader.text : metrics ? currentTranslations.modal.ready : ""}
+            </p>
             {metrics ? (
               <>
-                <button
-                  className="modal-cta"
-                  onClick={handleOptim}
-                  type="button"
-                >
-                  {currentTranslations.dyn.btn_opti}
-                </button>
                 <div className="overflow-auto pr-1">
-                  <p className="text-sm text-slate-400">
+                  <p className="break-words pr-8 text-sm text-slate-600">
                     {currentTranslations.modal.subtitle}{" "}
-                    <span className="text-amber-500">{metrics.finalUrl}</span>
+                    <span className="text-amber-800">{metrics.finalUrl}</span>
                   </p>
-                  <h4 className="my-5 text-lg font-semibold text-slate-900 sm:text-xl">
+                  <h3 className="my-5 text-lg font-semibold text-slate-900 sm:text-xl">
                     {currentTranslations.modal.title}{" "}
                     <span className={`color-${statusLCP(metrics.lcp)}`}>
                       {metrics.lcp}s
                     </span>
-                  </h4>
+                  </h3>
                   <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 text-center sm:grid-cols-4">
                     <div className="metric-cell">
                       <dt>{currentTranslations.modal.section_title}</dt>
@@ -567,29 +593,29 @@ export default function Header() {
                       </dd>
                     </div>
                     <div className="metric-cell">
-                      <dt>Largest Contentful Paint</dt>
+                      <dt lang="en">Largest Contentful Paint</dt>
                       <dd className={`color-${statusLCP(metrics.lcp)}`}>
                         {metrics.lcpDisplay}
                       </dd>
                     </div>
                     <div className="metric-cell">
-                      <dt>Cumulative Layout Shift</dt>
+                      <dt lang="en">Cumulative Layout Shift</dt>
                       <dd className={`color-${statusCLS(metrics.cls)}`}>
                         {metrics.clsDisplay}
                       </dd>
                     </div>
                     <div className="metric-cell">
-                      <dt>Total Blocking Time</dt>
+                      <dt lang="en">Total Blocking Time</dt>
                       <dd className={`color-${statusTBT(metrics.tbt)}`}>
                         {metrics.tbtDisplay}
                       </dd>
                     </div>
                   </dl>
                   <div className="mt-8">
-                    <h4 className="mb-3 text-sm font-semibold text-slate-900 sm:text-base">
+                    <h3 id="audit-filmstrip" className="mb-3 text-sm font-semibold text-slate-900 sm:text-base">
                       {currentTranslations.modal.section_title2}
-                    </h4>
-                    <div className="relative flex gap-2 overflow-x-auto rounded-2xl bg-slate-100 p-4">
+                    </h3>
+                    <div tabIndex={0} role="region" aria-labelledby="audit-filmstrip" className="relative flex gap-2 overflow-x-auto rounded-2xl bg-slate-100 p-4">
                       {metrics.screenTns.map((tn) => (
                         <img
                           key={tn.timestamp}
@@ -597,15 +623,15 @@ export default function Header() {
                           width={60}
                           height={120}
                           className="h-28 w-14 rounded border border-white object-cover shadow-sm"
-                          alt="Vista previa del sitio"
+                          alt={`${currentTranslations.modal.screenshot} · ${(tn.timing / 1000).toLocaleString(language)} s`}
                         />
                       ))}
                     </div>
                   </div>
-                  <div className="mt-8 pb-24">
-                    <h4 className="mb-3 text-sm font-semibold text-slate-900 sm:text-base">
+                  <div className="mt-8">
+                    <h3 className="mb-3 text-sm font-semibold text-slate-900 sm:text-base">
                       {currentTranslations.modal.section_title3}
-                    </h4>
+                    </h3>
                     {diagnostics.length ? (
                       diagnostics.map(
                         (item) =>
@@ -617,7 +643,7 @@ export default function Header() {
                               <div className="font-semibold text-slate-900">
                                 {item.title}
                               </div>
-                              <div className="mt-1 text-sm font-semibold text-rose-500">
+                              <div className="mt-1 text-sm font-semibold text-rose-700">
                                 {item.displayValue}
                               </div>
                               <div className="mt-2 text-sm leading-6 text-slate-500">
@@ -631,34 +657,39 @@ export default function Header() {
                       )
                     ) : (
                       <p className="text-sm text-slate-500">
-                        No encontramos oportunidades críticas en esta lectura.
+                        {currentTranslations.modal.noOpportunities}
                       </p>
                     )}
                   </div>
                 </div>
+                <button className="modal-cta" onClick={handleOptim} type="button">
+                  {currentTranslations.dyn.btn_opti}
+                </button>
               </>
+            ) : error ? (
+              <p role="alert" className="py-12 text-center font-semibold text-red-700">{currentTranslations.error}</p>
             ) : (
               <div className="__Loader py-6 sm:py-12">
                 <p className="mb-7 text-2xl font-semibold text-slate-900 sm:text-3xl">
                   {currentTranslations.loader.text}
                 </p>
-                <div className="__LoaderProgress" />
+                <div className="__LoaderProgress" aria-hidden="true" />
                 <p className="mt-8 text-base text-slate-500">
                   {currentTranslations.loader.text2}
                 </p>
                 {loaderText ? (
                   <div className="__LoaderTexts">
-                    <IconIdea classes="h-7 w-7 shrink-0 fill-amber-400" />
+                    <span aria-hidden="true"><IconIdea classes="h-7 w-7 shrink-0 fill-amber-400" /></span>
                     <p className="text-base text-slate-800">{loaderText}</p>
                   </div>
                 ) : null}
-                <p className="mt-12 text-xs text-slate-400 sm:text-sm">
+                <p className="mt-12 text-xs text-slate-600 sm:text-sm">
                   {currentTranslations.loader.text3}
                 </p>
               </div>
             )}
-          </div>
-        </div>
+          </DialogPanel>
+        </Dialog>
       )}
     </>
   );
